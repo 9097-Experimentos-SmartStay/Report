@@ -4,7 +4,19 @@ Durante el desarrollo del proyecto se identificó que la operación hotelera de 
 
 Frente a este problema, la startup Movildev plantea el producto SmartStay, que integra en una sola solución el check-in digital con control de acceso, el control del entorno de la habitación mediante IoT y aplicaciones móviles diferenciadas para el staff operativo (Android/Kotlin) y para el huésped (Flutter), soportadas por un backend RESTful y un gateway IoT. La propuesta busca reducir los tiempos de espera, optimizar la asignación de tareas del personal y ofrecer al huésped autonomía sobre su estancia.
 
+Las entrevistas del Capítulo II aportan indicios del problema sobre una muestra pequeña: el 75 % de 4 huéspedes señaló las esperas en recepción como principal frustración, y el 33.3 % de 3 administradores trabaja con Excel y WhatsApp frente a un 66.7 % con sistema propio. El producto construido atiende la gestión de hoteles, habitaciones, estados, reservas y pagos. En cambio, el check-in digital quedó fuera del backlog y el control del entorno solo existe como emulador en la API, por lo que esos puntos del problema siguen sin resolverse.
+
+En los Capítulos VI y VII se documentaron pruebas unitarias, de integración y de comportamiento, análisis estático y una inspección heurística. El backend cuenta con integración continua (formato, auditoría de dependencias, compilación sin advertencias y pruebas), con 265 pruebas superadas en la ejecución del 07/10/2026, publicación de una imagen Docker firmada y despliegue en Render condicionado a los *checks*. La landing page y la aplicación web se publican en Vercel. Quedan brechas: los repositorios web y móvil no tienen integración continua integrada, los experimentos carecen de instrumentación y las entrevistas de validación no se han realizado.
+
+Como recomendaciones para el roadmap, se propone implementar primero el seguimiento y la asignación (US-62, US-61, US-64 y US-66), medir las líneas base de Q-05, Q-06 y Q-07 y recalcular las muestras; luego implementar las variantes (US-60, US-63 y US-65) y el reporte (US-67), y ejecutar cada experimento hasta alcanzar su muestra. Antes de experimentar conviene publicar los términos y condiciones con el aviso de medición, integrar las correcciones de dependencias web, corregir la accesibilidad del login y realizar las entrevistas de validación (6.3 y 8.3.4). Finalmente, se recomienda integrar `ci.yml` en los repositorios web y móvil, extender la protección de ramas, repartir la implementación entre todos los integrantes y retomar Q-04 cuando exista medición de la landing page, así como R-04 y R-05 cuando el control del entorno y el check-in digital entren al alcance.
+
+### Video App Validation
+
+El equipo documenta aquí la prueba de la aplicación móvil con usuarios, distribuida con Firebase App Distribution. La sesión todavía no se ha realizado.
+
 ## Bibliografía
+
+ACM/IEEE-CS Joint Task Force on Software Engineering Ethics and Professional Practices. (1999). _Software engineering code of ethics and professional practice_ (Version 5.2). Association for Computing Machinery. https://ethics.acm.org/code-of-ethics/software-engineering-code/
 
 Adzic, G. (s.f.). _Impact Mapping_. Recuperado de https://www.impactmapping.org/
 
@@ -14,11 +26,13 @@ CareerFoundry. (s.f.). _What are User Flows in User Experience (UX) Design?_. Re
 
 Cohen, J. (1988). _Statistical power analysis for the behavioral sciences_ (2nd ed.). Lawrence Erlbaum Associates.
 
-Congreso de la República del Perú. (2011). _Ley N.º 29733, Ley de Protección de Datos Personales_. Diario Oficial El Peruano.
-
 Cohn, M. (s.f.). _User Stories_. Mountain Goat Software. Recuperado de https://www.mountaingoatsoftware.com/agile/user-stories
 
+Colegio de Ingenieros del Perú. (s.f.). _Código de Ética del Colegio de Ingenieros del Perú_. https://www.cip.org.pe/
+
 Cone, M. (s.f.). _The Markdown Guide_. Recuperado de https://www.markdownguide.org/
+
+Congreso de la República del Perú. (2011). _Ley N.º 29733, Ley de Protección de Datos Personales_. Diario Oficial El Peruano.
 
 Conventional Commits. (s.f.). _Conventional Commits_. Recuperado de https://www.conventionalcommits.org/
 
@@ -28,9 +42,19 @@ Driessen, V. (2010). _A successful Git branching model_. nvie.com. Recuperado de
 
 DZone. (s.f.). _Acceptance Criteria in Scrum: Explanation, Examples, and Template_. Recuperado de https://dzone.com/articles/acceptance-criteria-in-software-explanation-exampl
 
+ESLint. (s.f.). _ESLint documentation_. Recuperado de https://eslint.org/docs/latest/
+
 Evans, E. (2004). _Domain-Driven Design: Tackling Complexity in the Heart of Software_. Addison-Wesley Professional. Recuperado de https://www.oreilly.com/library/view/domain-driven-design-tackling/0321125215/
 
+Flutter Team. (s.f.). _Flutter documentation_. Recuperado de https://docs.flutter.dev
+
 Fowler, M. (2006). _Ubiquitous Language_. Recuperado de https://martinfowler.com/bliki/UbiquitousLanguage.html
+
+GitHub. (s.f.). _GitHub Actions documentation_. Recuperado de https://docs.github.com/actions
+
+Google. (s.f.). _Dart programming language_. Recuperado de https://dart.dev
+
+Google. (s.f.). _Developing with Flutter_. Recuperado de https://flutter.dev
 
 Google. (s.f.). _Google HTML/CSS Style Guide_. Recuperado de https://google.github.io/styleguide/htmlcssguide.html
 
@@ -44,13 +68,15 @@ Gothelf, J., & Seiden, J. (2021). _Lean UX: Designing Great Products with Agile 
 
 HubSpot. (s.f.). _Full List of Meta Tags, Why They Matter for SEO & How to Write Them_. Recuperado de https://blog.hubspot.com/marketing/meta-tags
 
-IBM Design. (s.f.). _Empathy Map_. Enterprise Design Thinking. Recuperado de https://www.ibm.com/design/thinking/page/toolkit/activity/empathy-map
-
 IBM Design. (s.f.). _As-is Scenario Map_. Enterprise Design Thinking. Recuperado de https://www.ibm.com/design/thinking/page/toolkit/activity/as-is-scenario-map
+
+IBM Design. (s.f.). _Empathy Map_. Enterprise Design Thinking. Recuperado de https://www.ibm.com/design/thinking/page/toolkit/activity/empathy-map
 
 Instituto Nacional de Estadística e Informática. (2024). _Estadísticas de tecnologías de información y comunicación en los hogares_. INEI. https://www.inei.gob.pe
 
 International Organization for Standardization. (2011). _ISO/IEC 25010:2011 — Systems and software engineering — Systems and software quality requirements and evaluation (SQuaRE) — System and software quality models_. https://www.iso.org/standard/35733.html
+
+Kohavi, R., Tang, D., & Xu, Y. (2020). _Trustworthy online controlled experiments: A practical guide to A/B testing_. Cambridge University Press. https://doi.org/10.1017/9781108653985
 
 Martin, R. C. (2017). _Clean Architecture: A Craftsman's Guide to Software Structure and Design_. Prentice Hall. Recuperado de https://www.oreilly.com/library/view/clean-architecture-a/9780134494272/
 
@@ -70,54 +96,35 @@ Preston-Werner, T. (s.f.). _Semantic Versioning 2.0.0_. Recuperado de https://se
 
 Progressa Lean. (s.f.). _5W+2H - Técnica de análisis de problemas_. Recuperado de https://www.progressalean.com/5w2h-tecnica-de-analisis-de-problemas/
 
+Refactoring.Guru. (s.f.). _Design Patterns_. Recuperado de https://refactoring.guru/es/design-patterns
+
 Render. (s.f.). _Blueprint specification (render.yaml)_. Recuperado de https://render.com/docs/blueprint-spec
 
 Reqnroll. (s.f.). _Reqnroll documentation_. Recuperado de https://docs.reqnroll.net/
 
-Refactoring.Guru. (s.f.). _Design Patterns_. Recuperado de https://refactoring.guru/es/design-patterns
-
-Flutter Team. (s.f.). _Flutter documentation_. Recuperado de https://docs.flutter.dev
-
-ESLint. (s.f.). _ESLint documentation_. Recuperado de https://eslint.org/docs/latest/
-
-GitHub. (s.f.). _GitHub Actions documentation_. Recuperado de https://docs.github.com/actions
-
-Google. (s.f.). _Dart programming language_. Recuperado de https://dart.dev
-
-Google. (s.f.). _Developing with Flutter_. Recuperado de https://flutter.dev
+Ries, E. (2011). _The lean startup: How today's entrepreneurs use continuous innovation to create radically successful businesses_. Crown Business.
 
 Scalar. (s.f.). _Scalar API reference_. Recuperado de https://scalar.com/
 
 Sigstore. (s.f.). _Cosign: signing and verifying container images_. Recuperado de https://docs.sigstore.dev/cosign/overview/
 
-Ries, E. (2011). _The lean startup: How today's entrepreneurs use continuous innovation to create radically successful businesses_. Crown Business.
-
-Vercel. (s.f.). _Project configuration (vercel.json)_. Recuperado de https://vercel.com/docs/project-configuration
+Student. (1908). The probable error of a mean. _Biometrika, 6_(1), 1–25. https://doi.org/10.2307/2331554
 
 UXPressia. (s.f.). _User vs. Buyer Persona: Differences and free template_. Recuperado de https://uxpressia.com/blog/user-persona-vs-buyer-persona-difference
 
-Vernon, V. (2016). _Domain-Driven Design Distilled_. Addison-Wesley Professional. Recuperado de https://www.oreilly.com/library/view/domain-driven-design-distilled/9780134434964/
+Vercel. (s.f.). _Project configuration (vercel.json)_. Recuperado de https://vercel.com/docs/project-configuration
 
 Vernon, V. (s.f.). _Domain-Driven Design Reference_. Recuperado de https://domainlanguage.com/ddd/reference/
 
+Vernon, V. (2016). _Domain-Driven Design Distilled_. Addison-Wesley Professional. Recuperado de https://www.oreilly.com/library/view/domain-driven-design-distilled/9780134434964/
+
+Wilcoxon, F. (1945). Individual comparisons by ranking methods. _Biometrics Bulletin, 1_(6), 80–83. https://doi.org/10.2307/3001968
+
 ## Anexos
-
-### Video App Validation
-
-**Pendiente:** incorporar la evidencia de App Validation.
-
-Link: -
 
 ### Video About The Product
 
 Link: [Video-About-The-Product](https://youtu.be/34tPgoDW-wY)
-
-### Video About The Team
-
-**Pendiente:** incorporar la evidencia de About The Team.
-
-Link: -
-
 
 <h3>Repositorios de la Organización</h3>
 
