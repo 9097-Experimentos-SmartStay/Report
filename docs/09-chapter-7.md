@@ -30,7 +30,7 @@ Para garantizar que el código integrado sea funcional, seguro y conforme a los 
   * Frontend web: **ESLint 8** con `plugin:vue/vue3-essential` (configuración y workflow propuestos).
   * Aplicación móvil: `flutter analyze` con el conjunto `flutter_lints` (workflow propuesto).
 
-* **Auditoría de dependencias:** `dotnet list package --vulnerable --include-transitive` en el job *Dependency audit* del backend. En el frontend y la landing page, `npm audit` se ejecutó de forma manual (apartado 6.2.1.2).
+* **Auditoría de dependencias:** `dotnet list package --vulnerable --include-transitive` en el job *Dependency audit* del backend. En el frontend y la landing page, `npm audit` se ejecutó de forma manual (sección 6.2.1.2).
 
 #### 2. Prácticas de Ingeniería Aplicadas
 
@@ -44,7 +44,7 @@ Para garantizar que el código integrado sea funcional, seguro y conforme a los 
 
 * **Resultados como artefactos:** los reportes de pruebas (`.trx`) y de cobertura se publican como artefactos de la ejecución, con una retención de 14 días.
 
-* **Protección de ramas:** a la fecha **no está habilitada** en ninguno de los cuatro repositorios (GitHub responde «Branch not protected» para `main` y `develop`), por lo que la revisión entre pares y los *checks* obligatorios no los exige la plataforma. Se recomienda activarla (apartado 6.2.2).
+* **Protección de ramas:** a la fecha **no está habilitada** en ninguno de los cuatro repositorios (GitHub responde «Branch not protected» para `main` y `develop`), por lo que la revisión entre pares y los *checks* obligatorios no los exige la plataforma. Se recomienda activarla (sección 6.2.2).
 
 ---
 
@@ -214,7 +214,7 @@ jobs:
           retention-days: 14
 ```
 
-**Resultado observado.** La ejecución #7 de este workflow sobre `develop` (07/10/2026, tras fusionar el pull request #13) pasó sus cuatro trabajos en 2 min 12 s, con 265 pruebas superadas y ninguna fallida (apartado 7.4.2).
+**Resultado observado.** La ejecución #7 de este workflow sobre `develop` (07/10/2026, tras fusionar el pull request #13) pasó sus cuatro trabajos en 2 min 12 s, con 265 pruebas superadas y ninguna fallida (sección 7.4.2).
 
 ## 7.2. Continuous Delivery
 
@@ -273,7 +273,7 @@ El recorrido de un cambio sigue el flujo de ramas GitFlow: `feature/*` → *pull
 
 * **04 – Artefacto de versión (`main`):** al fusionarse en `main`, `docker-publish.yml` publica la imagen del backend en GHCR y la firma con Cosign. El *package* de la API de `ci-backend.yml` queda además como artefacto de la ejecución.
 
-* **05 – Despliegue:** Render y Vercel despliegan desde `main`, como se describe en el apartado 7.3.
+* **05 – Despliegue:** Render y Vercel despliegan desde `main`, como se describe en la sección 7.3.
 
 ## 7.3. Continuous deployment
 
@@ -291,9 +291,9 @@ Para desplegar en producción de forma segura y reversible, se emplean las sigui
 
 * **Monitoreo del servicio desplegado:**
   * El *endpoint* `GET /health` de ASP.NET Core verifica la disponibilidad del API y la conectividad con MySQL (`AddMySql`).
-  * El workflow `scheduler.yml` y el workflow propuesto `uptime.yml` consultan el servicio de forma periódica (apartado 7.4).
+  * El workflow `scheduler.yml` y el workflow propuesto `uptime.yml` consultan el servicio de forma periódica (sección 7.4).
 
-* **Notificaciones del pipeline:** GitHub notifica por correo y en su bandeja los workflows fallidos, según las preferencias de cada integrante (apartado 7.4.4).
+* **Notificaciones del pipeline:** GitHub notifica por correo y en su bandeja los workflows fallidos, según las preferencias de cada integrante (sección 7.4.4).
 
 #### 2. Prácticas de Ingeniería Aplicadas
 
@@ -305,9 +305,9 @@ Para desplegar en producción de forma segura y reversible, se emplean las sigui
 
 * **Reversión:** en Vercel se vuelve a una versión anterior desde el historial de despliegues; en Render se vuelve a desplegar una versión anterior desde su historial.
 
-* **Hotfixes bajo GitFlow:** las correcciones urgentes siguen el flujo de ramas `hotfix/` descrito en el apartado 5.1.2.
+* **Hotfixes bajo GitFlow:** las correcciones urgentes siguen el flujo de ramas `hotfix/` descrito en la sección 5.1.2.
 
-* **Lo que aún no existe:** pruebas de humo automáticas posteriores al despliegue, reversión automática, entorno de *staging* y banderas de funcionalidad. El apartado 7.4 documenta la primera aproximación de verificación continua con `uptime.yml`.
+* **Lo que aún no existe:** pruebas de humo automáticas posteriores al despliegue, reversión automática, entorno de *staging* y banderas de funcionalidad. La sección 7.4 documenta la primera aproximación de verificación continua con `uptime.yml`.
 
 ### 7.3.2. Production Deployment Pipeline Components.
 
@@ -321,7 +321,7 @@ El despliegue a producción se divide en dos flujos automáticos y uno manual. L
 * **Construcción:** Render construye la imagen a partir del `Dockerfile` del repositorio. La etapa de compilación usa el **.NET SDK 9** y la etapa final, el runtime de **ASP.NET 9**.
 * **Arranque:** al iniciar el contenedor se aplican las migraciones de Entity Framework Core y los datos semilla.
 * **Health check:** Render consulta `GET /health`, que verifica el API y la conexión con MySQL.
-* **Producción (API):** superada la verificación, la nueva versión atiende el tráfico en `https://smartstay-movildev-api.onrender.com`. Al ser un servicio del plan gratuito, se suspende tras un periodo de inactividad y tarda varios segundos en reactivarse con la siguiente petición (apartado 7.4).
+* **Producción (API):** superada la verificación, la nueva versión atiende el tráfico en `https://smartstay-movildev-api.onrender.com`. Al ser un servicio del plan gratuito, se suspende tras un periodo de inactividad y tarda varios segundos en reactivarse con la siguiente petición (sección 7.4).
 
 #### 2. Frontend Web y Landing Page en Vercel
 

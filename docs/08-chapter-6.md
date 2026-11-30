@@ -341,7 +341,7 @@ La verificación estática revisa el código sin ejecutarlo. En SmartStay se apl
 
 #### 6.2.1.1. Coding standard & Code conventions
 
-El equipo definió en el apartado 5.1.3 las convenciones de codificación por lenguaje. Para comprobar que el código las cumple se asignó una herramienta a cada repositorio:
+El equipo definió en la sección 5.1.3 las convenciones de codificación por lenguaje. Para comprobar que el código las cumple se asignó una herramienta a cada repositorio:
 
 | Repositorio | Lenguaje | Herramienta de verificación | Configuración | Dónde se ejecuta |
 | :--- | :--- | :--- | :--- | :--- |
@@ -591,7 +591,7 @@ Como todavía no hay sesiones con usuarios (6.3.2), el equipo realizó una **ins
 
 ![Formulario de búsqueda de fechas](../assets/chapter-6/heuristic-review/guest-booking-search.jpg)
 
-**Problema 4 (severidad 3).** *Acceso a la aplicación.* La medición con Lighthouse del 09/11/2026 (apartado 7.4.2) dio 88 en accesibilidad para el login: contraste insuficiente entre texto y fondo, atributos `aria-*` que no coinciden con sus roles y ausencia de un elemento de referencia `main`. *Recomendación:* ajustar los colores para alcanzar la relación de contraste 4.5:1, corregir los roles y envolver el contenido en `main`.
+**Problema 4 (severidad 3).** *Acceso a la aplicación.* La medición con Lighthouse del 09/11/2026 (sección 7.4.2) dio 88 en accesibilidad para el login: contraste insuficiente entre texto y fondo, atributos `aria-*` que no coinciden con sus roles y ausencia de un elemento de referencia `main`. *Recomendación:* ajustar los colores para alcanzar la relación de contraste 4.5:1, corregir los roles y envolver el contenido en `main`.
 
 **Problemas 5 y 6 (severidad 2).** *Tareas 2 y 3.* El filtro por tipo muestra un campo vacío y su etiqueta aparece debajo; el buscador de hoteles no tiene etiqueta visible. *Recomendación:* etiquetas sobre los controles, valor inicial «Todos los tipos» y el icono de búsqueda dentro del campo.
 

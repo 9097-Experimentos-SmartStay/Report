@@ -2,7 +2,9 @@
 
 Este capítulo aplica al producto SmartStay el enfoque de desarrollo guiado por experimentos. En lugar de decidir qué construir a partir de opiniones, el equipo formula preguntas sobre sus propias creencias, diseña experimentos acotados que puedan responderlas con datos y usa el pipeline descrito en el Capítulo VII para llevarlos a producción. La lógica del capítulo es: **primero se pregunta, después se diseña, luego se experimenta y al final se aprende**.
 
-En este avance se presentan la planificación (8.1), el diseño (8.2) y las historias de usuario y el backlog To-Be que se derivan del diseño (8.3.1 y 8.3.2). La ejecución de los experimentos, el análisis de sus resultados y el aprendizaje continuo corresponden a las siguientes entregas.
+Para la entrega TB2, el capítulo recorre además el resto del ciclo: la experimentación (8.3), el análisis de resultados (8.4), el aprendizaje continuo (8.5), el pre-lanzamiento (8.6) y la evaluación ética y de impacto.
+
+> **Estado de la ejecución:** los experimentos E-01, E-02 y E-03 **no se han ejecutado** y no hay datos. Ningún repositorio de código (`backend`, `frontend`, `landing-page` y `mobile`) tiene commits de las historias US-60 a US-67; el último cambio de código, del 10/11/2026, corresponde a pruebas y dependencias. Por eso las secciones siguientes documentan el procedimiento y la estructura de la evidencia, y marcan con `Por completar` todo dato que solo puede salir de la implementación, las sesiones o la medición.
 
 ## 8.1. Experiment Planning
 
@@ -50,7 +52,7 @@ El material bruto reúne lo que el equipo cree, ignora, propone o ha escuchado. 
 | R-13 | Knowledge Gap | No sabemos cuánto tarda el staff en ubicar una habitación y cambiar su estado. | Sin mediciones; las entrevistas fueron cualitativas |
 | R-14 | Knowledge Gap | No sabemos si un LCP móvil superior a 4 s hace que los visitantes abandonen la landing page. | Lighthouse mide el LCP, pero no el abandono |
 
-Las suposiciones R-04 y R-05 no se pueden probar con el producto actual: el check-in digital está fuera del backlog y el control del entorno solo existe como emulador en la API. Se registran como pendientes para un ciclo posterior y no entran al backlog de preguntas de este avance.
+Las suposiciones R-04 y R-05 no se pueden probar con el producto actual: el check-in digital está fuera del backlog y el control del entorno solo existe como emulador en la API. Se registran como pendientes para un ciclo posterior y no entran al backlog de preguntas de este ciclo.
 
 ### 8.1.3. Experiment-Ready Questions
 
@@ -536,3 +538,391 @@ El backlog To-Be ordena las historias de 8.3.1 según su dependencia con los exp
 **Total de puntos del backlog To-Be:** 26.
 
 **Criterio de orden.** Las historias 1 a 4 son prerrequisitos de medición: sin asignación de variantes ni eventos, ninguna variante produce evidencia utilizable. Las historias 5 a 7 son las variantes de los tres experimentos, y la historia 8 cierra el ciclo con el análisis.
+
+---
+
+<div style="page-break-after: always;"></div>
+
+### 8.3.3. Pipeline-supported, Experiment-Driven To-Be Software Platform Lifecycle
+
+Cada variante de un experimento es un incremento de software y recorre el mismo pipeline que describe el Capítulo VII. El experimento solo empieza cuando la variante está en producción y la asignación de US-62 la activa.
+
+| Paso | Qué ocurre | Herramienta o workflow (Capítulos VI y VII) | Estado para US-60 a US-67 |
+| :-: | :--- | :--- | :--- |
+| 1 | Se crea una rama `feature/*` desde `develop` para la historia | GitFlow (7.2.2) | Pendiente |
+| 2 | Se abre un *pull request* hacia `develop`. El backend exige una aprobación y los *checks* en verde | *Ruleset* «Protect main and develop» del repositorio `backend` (6.2.2) | Pendiente |
+| 3 | Integración continua de la API: *Lint*, *Dependency audit*, *Build & test* y, en cada *push*, *Package API* | GitHub Actions, `ci-backend.yml` (7.1.2) | Pendiente |
+| 4 | Integración de la landing page y la aplicación web: Vercel construye una vista previa por cada *pull request* | Vercel *Preview* (7.2.1). El workflow `ci.yml` (compilación y, en la web, ESLint) está propuesto y todavía no está integrado (7.1) | Pendiente |
+| 5 | Se libera de `develop` a `main`. La API se despliega en Render solo con los *checks* en verde; la imagen Docker se publica y se firma | `render.yaml` (`autoDeployTrigger: checksPass`) y `docker-publish.yml` (7.3) | Pendiente |
+| 6 | La landing page y la aplicación web se publican en producción | Vercel, *push* a `main` (7.3.2) | Pendiente |
+| 7 | Se activa el experimento: la asignación de US-62 reparte las variantes A y B; con el experimento inactivo se muestra el control | US-62 | Pendiente; hoy no existen banderas de funcionalidad (7.3.1) |
+| 8 | Se vigilan la disponibilidad y las métricas de control durante el experimento | `scheduler.yml`, Render, Vercel (7.4) y el reporte de US-67 | Pendiente para US-67 |
+
+La aplicación móvil no tiene un pipeline integrado: su compilación y distribución son manuales (7.3.2), por lo que sus eventos llegan a los usuarios cuando se distribuye un APK nuevo.
+
+#### 8.3.3.1. To-Be Sprint Backlogs
+
+El backlog de 8.3.2 se reparte en dos Sprints propuestos, que continúan la numeración del Capítulo V: el Sprint 4 reúne los prerrequisitos de medición (órdenes 1 a 4, 11 puntos) y el Sprint 5, las variantes y el reporte (órdenes 5 a 8, 15 puntos). Las horas son una estimación inicial que el equipo debe confirmar en cada *Sprint Planning*.
+
+**URL del tablero:** `Por completar`
+
+| Sprint # | User Story Id | User Story Title | Task Id | Task Title | Description | Estimation (Hours) | Assigned To | Status |
+| :-: | :-: | :--- | :-: | :--- | :--- | :-: | :--- | :-: |
+| 4 | US-62 | Variant assignment service | T-62.1 | Configurar experimentos | Registrar en la API cada experimento con su estado activo o inactivo y el reparto 50/50 | 4 | `Por completar` | To-do |
+| 4 | US-62 | Variant assignment service | T-62.2 | Asignar variante estable | Asignar y conservar la variante por visitante (landing) y por usuario (web) | 5 | `Por completar` | To-do |
+| 4 | US-62 | Variant assignment service | T-62.3 | Probar la asignación | Probar el reparto, la estabilidad y el experimento inactivo | 3 | `Por completar` | To-do |
+| 4 | US-61 | Landing page event tracking | T-61.1 | Recibir eventos | Crear el servicio que registra eventos anónimos con su variante | 5 | `Por completar` | To-do |
+| 4 | US-61 | Landing page event tracking | T-61.2 | Instrumentar la landing | Emitir `landing_viewed`, `demo_section_reached`, `demo_form_viewed` y `demo_request_submitted` una vez por visita | 4 | `Por completar` | To-do |
+| 4 | US-61 | Landing page event tracking | T-61.3 | Verificar privacidad y fallos | Comprobar que no se envían datos personales y que la página funciona si el servicio de eventos falla | 2 | `Por completar` | To-do |
+| 4 | US-64 | Booking flow event tracking | T-64.1 | Instrumentar la reserva web | Emitir `booking_flow_started` y `booking_created` con variante, producto y marca de tiempo | 4 | `Por completar` | To-do |
+| 4 | US-64 | Booking flow event tracking | T-64.2 | Instrumentar la reserva móvil | Emitir los mismos eventos desde la aplicación Flutter | 4 | `Por completar` | To-do |
+| 4 | US-64 | Booking flow event tracking | T-64.3 | Probar finalización y abandono | Verificar que un flujo abandonado solo registra el inicio | 2 | `Por completar` | To-do |
+| 4 | US-66 | Room task timing instrumentation | T-66.1 | Medir el cambio de estado | Emitir `room_status_changed` con origen, destino, duración y variante | 3 | `Por completar` | To-do |
+| 4 | US-66 | Room task timing instrumentation | T-66.2 | Registrar rechazos | Emitir `room_status_change_rejected` con el código de error | 2 | `Por completar` | To-do |
+| 5 | US-60 | Short demo request form variant | T-60.1 | Aceptar el formulario corto | Hacer opcionales en la API los cuatro campos de la variante B, sin cambiar las demás validaciones | 3 | `Por completar` | To-do |
+| 5 | US-60 | Short demo request form variant | T-60.2 | Crear la variante en la landing | Marcar los campos opcionales y mostrar el formulario según la variante asignada | 3 | `Por completar` | To-do |
+| 5 | US-63 | Booking summary before confirmation | T-63.1 | Crear el paso de resumen | Mostrar fechas, noches, precio por noche y total antes de confirmar, y emitir `booking_summary_viewed` | 6 | `Por completar` | To-do |
+| 5 | US-63 | Booking summary before confirmation | T-63.2 | Validar total y regreso | Comprobar que el total coincide con la reserva creada y que al volver se conserva la selección | 3 | `Por completar` | To-do |
+| 5 | US-65 | Room status filter and quick change | T-65.1 | Filtrar el mapa | Añadir el filtro por estado con conteos visibles y emitir `room_status_filter_used` | 5 | `Por completar` | To-do |
+| 5 | US-65 | Room status filter and quick change | T-65.2 | Cambiar estado desde el mapa | Crear el menú de cambio rápido con las reglas de transición del backend | 6 | `Por completar` | To-do |
+| 5 | US-65 | Room status filter and quick change | T-65.3 | Probar transiciones inválidas | Verificar el rechazo y el mensaje explicativo | 3 | `Por completar` | To-do |
+| 5 | US-67 | Experiment metrics report | T-67.1 | Calcular métricas por variante | Entregar tamaño de muestra, métrica principal y de control, y avisar si no se alcanzó la muestra | 6 | `Por completar` | To-do |
+| 5 | US-67 | Experiment metrics report | T-67.2 | Restringir el acceso | Permitir el reporte solo a administradores y probar el acceso denegado | 2 | `Por completar` | To-do |
+
+#### 8.3.3.2. Implemented To-Be Landing Page Evidence
+
+La landing page aloja el experimento E-01: la variante corta del formulario de demostración (US-60) y el seguimiento anónimo de visitas, alcance de la sección `#demo` y envíos (US-61). A la fecha, ninguna de las dos historias tiene commits.
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+| :--- | :--- | :-: | :--- | :-: |
+| `landing-page` | `Por completar` | `Por completar` | `Por completar` | `Por completar` |
+
+> **Por completar (captura):** formulario de demostración, variante A (ocho campos obligatorios) frente a variante B (cuatro campos obligatorios).
+
+> **Por completar (captura):** eventos `landing_viewed`, `demo_section_reached`, `demo_form_viewed` y `demo_request_submitted` registrados con `variant`.
+
+#### 8.3.3.3. Implemented To-Be Frontend-Web Application Evidence
+
+La aplicación web aloja E-02 (paso de resumen de la reserva, US-63, con sus eventos, US-64) y E-03 (filtro y cambio rápido en el mapa de habitaciones, US-65, con la medición de tiempos y rechazos, US-66). A la fecha, ninguna de estas historias tiene commits.
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+| :--- | :--- | :-: | :--- | :-: |
+| `frontend` | `Por completar` | `Por completar` | `Por completar` | `Por completar` |
+
+> **Por completar (captura):** flujo de reserva, variante A (sin resumen) frente a variante B (con resumen de fechas, noches, precio y total).
+
+> **Por completar (captura):** mapa de habitaciones, variante A (actual) frente a variante B (filtros y cambio rápido).
+
+> **Por completar (captura):** eventos `booking_flow_started`, `booking_summary_viewed`, `booking_created`, `room_status_filter_used`, `room_status_changed` y `room_status_change_rejected` registrados.
+
+#### 8.3.3.4. Implemented To-Be Native-Mobile Application Evidence
+
+La aplicación móvil Flutter no tiene una variante experimental. Su aporte es registrar `booking_flow_started` y `booking_created` (US-64), identificando el producto de origen, para conocer la línea base de la reserva en móvil. Estos eventos no entran en la comparación A/B de E-02, que se limita a la aplicación web. A la fecha, no hay commits de esta historia.
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+| :--- | :--- | :-: | :--- | :-: |
+| `mobile` | `Por completar` | `Por completar` | `Por completar` | `Por completar` |
+
+> **Por completar (captura):** flujo de reserva en la aplicación móvil.
+
+> **Por completar (captura):** eventos `booking_flow_started` y `booking_created` registrados con su producto de origen.
+
+#### 8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence
+
+La API habilita los experimentos con la asignación de variantes (US-62) y cierra el ciclo con el reporte de métricas por variante (US-67). También debe recibir los eventos y aceptar el formulario corto. Hoy ya conserva las solicitudes de demostración (`POST /api/v1/demo-requests`) y las reservas con sus estados; la asignación, la recepción de eventos y el reporte todavía no se han implementado.
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+| :--- | :--- | :-: | :--- | :-: |
+| `backend` | `Por completar` | `Por completar` | `Por completar` | `Por completar` |
+
+> **Por completar (captura):** endpoints de asignación de variantes (US-62) en Scalar, con una petición y su respuesta de ejemplo.
+
+> **Por completar (captura):** endpoint del reporte de métricas (US-67) en Scalar, con la respuesta autorizada y el acceso denegado.
+
+#### 8.3.3.6. Team Collaboration Insights
+
+La primera tabla cuenta los commits de código desde el 09/11/2026 en todas las ramas de los repositorios del producto, sin commits de fusión. La correspondencia entre autor de Git e integrante usa el nombre de usuario o el correo, como en la sección Project Report Collaboration Insights.
+
+| Integrante | Autor en Git | `backend` | `frontend` | `mobile` | `landing-page` | Total |
+| :--- | :--- | :-: | :-: | :-: | :-: | :-: |
+| Bonifacio Jaramillo, Samuel Jesus | `Samuel`, `samuelbonifacio015` | 0 | 0 | 0 | 0 | 0 |
+| Galindo Manuel, Alejandro Manuel | `Alejandro` | 0 | 0 | 0 | 0 | 0 |
+| Ponce Perales, Alberto Alejandro | `Alberto Alejandro Ponce Perales` | 0 | 0 | 0 | 0 | 0 |
+| Sulca Sanchez, Piero Angel | `psulca` | 6 | 3 | 2 | 0 | 11 |
+| Verona Flores, Ítalo Sebastián | `okami`, `Italo Verona`, `Italo Sebastian Verona Flores` | 0 | 0 | 0 | 0 | 0 |
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+| :--- | :--- | :-: | :--- | :-: |
+| `backend` | `develop`, `main` | `abbd1c8` | fix(deps): pin patched MySqlConnector and cryptography packages | 10/11/2026 |
+| `backend` | `develop`, `main` | `f7f5e74` | refactor(tests): trim redundant comments in test helpers | 09/11/2026 |
+| `backend` | `develop`, `main` | `87c74df` | ci(backend): run tests against a MySQL 8.0.36 service container | 09/11/2026 |
+| `backend` | `develop`, `main` | `ffaeb6b` | test(profiles): skip or fail the MySQL concurrency test instead of passing silently | 09/11/2026 |
+| `backend` | `develop`, `main` | `e3e23ed` | test(bdd): add scenario rejecting a booking whose check-in is in the past | 09/11/2026 |
+| `backend` | `develop`, `main` | `1355158` | test(bdd): use dates relative to today in booking scenarios | 09/11/2026 |
+| `frontend` | `develop` | `6973360` | refactor(tests): trim redundant comments in integration test setup | 09/11/2026 |
+| `frontend` | `develop` | `f35f8cc` | test: add guest account flow integration test against the real backend | 09/11/2026 |
+| `frontend` | `develop` | `94a390e` | build: add vitest and jsdom for integration tests against a local backend | 09/11/2026 |
+| `mobile` | `main` | `3d91728` | refactor(tests): trim redundant comments in integration test | 09/11/2026 |
+| `mobile` | `main` | `ae08187` | test: add guest account flow integration test against the real backend | 09/11/2026 |
+
+**Interpretación.**
+
+1. Los 11 commits del periodo son de pruebas, integración continua y dependencias. Ninguno implementa una historia To-Be, así que todavía no hay evidencia de experimentación en el código.
+2. Todos los commits de código del periodo pertenecen a un solo integrante. No se cumple el requisito de que todos participen en la implementación de cada producto; las tareas de 8.3.3.1 deben repartirse de modo que cada integrante tenga commits propios.
+3. En el backend, estos cambios llegaron a `main` mediante los *pull requests* #14 y #15, y la ejecución de CI sobre `main` del 10/11/2026 terminó con éxito.
+
+> **Por completar (captura):** *Insights → Contributors* de `backend`, `frontend`, `mobile` y `landing-page` para el periodo de TB2.
+
+### 8.3.4. To-Be Validation Interviews
+
+Las entrevistas de validación To-Be observan a usuarios de los segmentos objetivo usando las variantes. Complementan las mediciones de 8.4: ayudan a explicar por qué ocurre un comportamiento, pero su muestra no permite decidir por sí sola un experimento.
+
+#### 8.3.4.1. Diseño de Entrevistas
+
+El diseño parte de 6.3.1 y se concentra en las tareas que cambian con las variantes. Las sesiones requieren que US-63, US-64, US-65 y US-66 estén desplegadas.
+
+**Condiciones comunes.**
+
+- **Participantes:** de 3 a 5 por segmento, ajenos al equipo.
+- **Duración:** 30 minutos por sesión.
+- **Herramientas:** aplicación web en un entorno de prueba con cuentas y datos de prueba (para no crear reservas reales), grabación de pantalla y voz, Microsoft Stream para publicar el video, cronómetro como respaldo de los eventos y una ficha de observación.
+- **Consentimiento y grabación:** antes de grabar se explica qué se registra, para qué se usa, quién lo verá y que la persona puede detener la sesión o retirar su consentimiento. Sin consentimiento expreso no se graba. El tratamiento sigue la Ley N.º 29733: datos mínimos, enlace privado y uso exclusivo para el proyecto académico.
+- **Orden:** para reducir el efecto de aprendizaje, la mitad de las personas empieza por la variante A y la otra mitad, por la B.
+- **Conducción:** quien entrevista no revela cuál variante es la nueva ni ayuda salvo bloqueo total; se pide pensar en voz alta.
+
+**Segmento 1: Staff operativo y administradores (valida E-03).**
+
+- **Objetivo:** comprobar si localizar y cambiar el estado de una habitación es más rápido y con menos errores usando filtros y cambio rápido.
+- **Variantes:** A, mapa actual y cambio desde la pantalla de la habitación; B, mapa con filtros por estado y cambio rápido (US-65). Diseño cruzado: cada persona usa las dos.
+
+| # | Tarea guionada (en A y en B, con habitaciones equivalentes) | Se registra |
+| :-: | :--- | :--- |
+| 1 | «Encuentra una habitación en mantenimiento y márcala como disponible» | M-05, M-06, clics |
+| 2 | «Una habitación disponible tiene una avería: cámbiala a mantenimiento» | M-05, M-06, clics |
+| 3 | «Di cuántas habitaciones están disponibles y cambia el estado de una de ellas» | M-05, M-06, clics |
+| 4 | «Intenta un cambio de estado que el sistema no permite y explica qué entendiste» | M-06, comprensión del mensaje |
+
+Las tareas 1 a 3 se realizan dos veces por variante (seis mediciones por condición y persona). Con 3 a 5 personas no se alcanzan las 63 tareas por condición de 8.2.5: estas sesiones son las primeras de las 10 a 15 personas previstas en 8.2.6.
+
+**Preguntas de cierre:** ¿cuál versión te resultó más rápida y por qué?, ¿en qué momento dudaste?, ¿te preocupa cambiar un estado por error?, ¿cuál usarías en un turno con muchos huéspedes?
+
+**Segmento 2: Huéspedes de hoteles boutique (valida E-02).**
+
+- **Objetivo:** comprobar si el resumen de fechas, noches, precio y total ayuda a completar la reserva sin pedir ayuda.
+- **Variantes:** A, flujo actual; B, flujo con paso de resumen (US-63). Cada persona prueba ambas en orden alterno. Esta comparación es cualitativa y no suma a los 304 huéspedes de la prueba A/B, que asigna una sola variante a cada huésped.
+
+| # | Tarea guionada | Se registra |
+| :-: | :--- | :--- |
+| 1 | «Reserva una habitación para dos noches en las fechas indicadas» (primera variante) | M-03, M-04, errores |
+| 2 | «Antes de confirmar, di cuánto vas a pagar y por cuántas noches» (en cada variante) | Respuesta correcta o incorrecta |
+| 3 | «Antes de confirmar, cambia las fechas y continúa» | M-03, conservación de la selección |
+| 4 | «Reserva una habitación en otras fechas» (segunda variante) | M-03, M-04, errores |
+
+**Preguntas de cierre:** ¿qué dato te faltó antes de confirmar?, ¿en qué versión confiaste más en el total?, ¿qué te haría abandonar la reserva?
+
+#### 8.3.4.2. Registro de Entrevistas
+
+Las entrevistas no se han realizado. Se completa una ficha por persona (de 3 a 5 por segmento); las filas 4 y 5 se eliminan si no se usan.
+
+| # | Segmento | Apellidos y nombres | Edad | Distrito | Captura del video | URL en Microsoft Stream | Minuto de inicio | Duración | Resumen |
+| :-: | :--- | :--- | :-: | :--- | :--- | :--- | :-: | :-: | :--- |
+| S1 | Staff operativo | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` |
+| S2 | Staff operativo | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` |
+| S3 | Staff operativo | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` |
+| S4 | Staff operativo | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` |
+| S5 | Staff operativo | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` |
+| H1 | Huésped | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` |
+| H2 | Huésped | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` |
+| H3 | Huésped | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` |
+| H4 | Huésped | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` |
+| H5 | Huésped | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` |
+
+---
+
+<div style="page-break-after: always;"></div>
+
+## 8.4. Experiment Aftermath & Analysis
+
+### 8.4.1. Analysis and Interpretation of Results
+
+Esta sección fija el plan de análisis **antes** de ver los datos, para que la decisión no se acomode al resultado. Los resultados están pendientes porque los experimentos no se han ejecutado.
+
+**Reglas comunes.**
+
+- α = 0.05, prueba a dos colas (8.2.1). Se informa la diferencia observada, su intervalo de confianza (IC) del 95 % y el p-valor, no solo si es «significativa» (Kohavi et al., 2020).
+- No se decide antes de alcanzar la muestra planificada (8.2.5). Si no se alcanza, el resultado es **no concluyente**.
+- Antes de comparar se comprueba que el reparto observado sea compatible con 50/50; un desbalance inesperado obliga a revisar la asignación (Kohavi et al., 2020).
+- Una métrica de control (*guardrail*) deteriorada impide adoptar la variante aunque la métrica principal mejore.
+
+**E-01: formulario de demostración corto.**
+
+1. Unidad: visitante único que vio el formulario; cuenta una sola vez.
+2. Calcular p<sub>A</sub> y p<sub>B</sub> (M-01: solicitudes creadas ÷ visitantes que vieron el formulario).
+3. Prueba z de dos proporciones: z = (p<sub>B</sub> − p<sub>A</sub>) ÷ √(p̄ (1 − p̄) (1/n<sub>A</sub> + 1/n<sub>B</sub>)), con p̄ = proporción combinada.
+4. IC 95 %: (p<sub>B</sub> − p<sub>A</sub>) ± 1.96 √(p<sub>A</sub>(1 − p<sub>A</sub>)/n<sub>A</sub> + p<sub>B</sub>(1 − p<sub>B</sub>)/n<sub>B</sub>).
+5. Control: M-07 por variante; M-02 como métrica secundaria. M-07 no tiene meta en 8.2.2, así que el equipo debe fijar antes del inicio la caída tolerable: `Por completar`.
+
+**E-02: resumen de reserva antes de confirmar.**
+
+1. Unidad: huésped autenticado; se analiza su primer flujo de reserva, porque la asignación es por usuario.
+2. Calcular M-03 por variante y aplicar la misma prueba z de dos proporciones y el mismo IC.
+3. Secundaria: mediana de M-04 por variante.
+4. Control: M-08 de la variante B no debe superar el 30 % (8.2.2) ni empeorar de forma relevante respecto de A.
+
+**E-03: filtros y cambio rápido en el mapa de habitaciones.**
+
+1. Unidad: par de tareas equivalentes (A y B) de la misma persona. Diferencia d = tiempo<sub>A</sub> − tiempo<sub>B</sub>.
+2. Prueba t pareada (Student, 1908): t = d̄ ÷ (s<sub>d</sub> ÷ √n), con n − 1 grados de libertad. IC 95 %: d̄ ± t<sub>0.975, n−1</sub> · s<sub>d</sub> ÷ √n.
+3. Se informa además la mediana de M-05 por variante. Como varias tareas provienen de la misma persona, se repite la prueba con el promedio por persona; si las diferencias son muy asimétricas, se contrasta con la prueba de rangos con signo (Wilcoxon, 1945).
+4. Control: M-06 de la variante B no debe superar el 5 % (8.2.2).
+
+**Regla de decisión.** Se aplica la primera fila que describa el caso, de arriba abajo.
+
+| Resultado observado | E-01 y E-02 | E-03 | Decisión |
+| :--- | :--- | :--- | :--- |
+| Muestra no alcanzada | n<sub>A</sub> o n<sub>B</sub> menor que el objetivo | Menos de 63 pares | **No concluyente**: extender el plazo |
+| Métrica de control fuera del límite | M-07 cae más de lo tolerado o M-08 > 30 % | M-06 > 5 % | **No adoptar** y corregir la causa |
+| p ≥ 0.05 | No se rechaza H0 | No se rechaza H0 | **Mantener A**, sin concluir que ambas versiones son iguales |
+| p < 0.05 en contra de B | B convierte menos | B es más lenta | **Descartar B** |
+| p < 0.05 a favor de B, bajo la meta de la tarjeta | E-01: p<sub>B</sub> < 20 % o diferencia < 10 puntos. E-02: p<sub>B</sub> < 75 % o diferencia < 15 puntos | d̄ < 15 s | **No adoptar todavía**: valorar el costo de mantenerla o iterar el diseño |
+| p < 0.05 a favor de B y meta alcanzada | E-01: p<sub>B</sub> ≥ 20 % y diferencia ≥ 10 puntos. E-02: p<sub>B</sub> ≥ 75 % y diferencia ≥ 15 puntos | d̄ ≥ 15 s | **Adoptar B** como versión por defecto |
+
+**Resultados.** La diferencia, el IC, el p-valor y la decisión son por experimento (B − A) y se anotan en la fila B.
+
+| Experimento | Grupo | n objetivo | n alcanzado | Métrica principal | Métrica de control | Diferencia | IC 95 % | p-valor | Decisión |
+| :-: | :-: | :-: | :-: | :--- | :--- | :-: | :-: | :-: | :--- |
+| E-01 | A | 199 | `Por completar` | M-01: `Por completar` | M-07: `Por completar` | — | — | — | — |
+| E-01 | B | 199 | `Por completar` | M-01: `Por completar` | M-07: `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` |
+| E-02 | A | 152 | `Por completar` | M-03: `Por completar` | M-08: `Por completar` | — | — | — | — |
+| E-02 | B | 152 | `Por completar` | M-03: `Por completar` | M-08: `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` |
+| E-03 | A | 63 | `Por completar` | M-05: `Por completar` | M-06: `Por completar` | — | — | — | — |
+| E-03 | B | 63 | `Por completar` | M-05: `Por completar` | M-06: `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` |
+
+**Interpretación de cada experimento:** `Por completar` cuando existan resultados.
+
+***Threats to validity* (amenazas a la validez).**
+
+- **Tráfico bajo:** SmartStay es un producto en etapa temprana; alcanzar 398 visitantes y 304 huéspedes puede tomar mucho tiempo, y una ventana larga expone el experimento a cambios de temporada o de campaña.
+- **Efecto de novedad y aprendizaje:** una pantalla nueva puede atraer más atención al inicio; en E-03, la segunda variante se beneficia de la práctica, lo que se mitiga alternando el orden.
+- **Muestra pequeña y no independiente:** E-03 repite tareas en las mismas 10 a 15 personas; 63 tareas no equivalen a 63 personas.
+- **Representatividad:** quienes participen en sesiones moderadas pueden no comportarse como el personal y los huéspedes en su trabajo o viaje real.
+- **Instrumentación:** el identificador guardado en el navegador se pierde al cambiar de dispositivo o borrar datos, y un evento perdido sesga la tasa.
+- **Disponibilidad:** el arranque en frío de Render (7.4) puede inflar M-04 y M-05 o provocar abandonos ajenos a la variante.
+
+### 8.4.2. Re-scored and Re-prioritized Question Backlog
+
+Después de cada experimento se vuelven a puntuar las preguntas con la escala de 8.1.4 y la fórmula **Prioridad = (6 − C) + R + I + N**.
+
+**Regla de re-puntuación.**
+
+| Resultado | Confianza (C) | Riesgo (R) | Impacto (I) e interés (N) |
+| :--- | :--- | :--- | :--- |
+| Hipótesis confirmada | Sube (hasta 5) | Baja | N baja; I se mantiene hasta implementar la decisión |
+| Hipótesis no confirmada con la muestra completa | Sube: ya se sabe que el efecto esperado no apareció | Baja para esa creencia; se registra una pregunta nueva sobre la causa | Se revisan según la alternativa que se abra |
+| No concluyente o no ejecutado | Sin cambio | Sin cambio | Sin cambio |
+| Línea base medida (Q-05, Q-06, Q-07) | Sube a 4 o 5 | Baja | N baja; vuelve a subir si el valor sorprende |
+
+Como los experimentos no se han ejecutado, hoy rige la tercera fila: el backlog conserva los puntajes y el orden de 8.1.4.
+
+| Id | C / R / I / N originales | Prioridad original | C / R / I / N nuevos | Prioridad nueva | Cambio y motivo |
+| :-: | :-: | :-: | :-: | :-: | :--- |
+| Q-01 | 3 / 4 / 5 / 5 | 17 | `Por completar` | `Por completar` | `Por completar` según el resultado de E-01 |
+| Q-02 | 3 / 3 / 5 / 4 | 15 | `Por completar` | `Por completar` | `Por completar` según el resultado de E-02 |
+| Q-03 | 3 / 3 / 4 / 5 | 15 | `Por completar` | `Por completar` | `Por completar` según el resultado de E-03 |
+| Q-04 | 3 / 2 / 3 / 4 | 12 | `Por completar` | `Por completar` | `Por completar`; pospuesta hasta tener la medición |
+| Q-05 | 1 / 4 / 5 / 4 | 18 | `Por completar` | `Por completar` | `Por completar` con la línea base de la landing page |
+| Q-06 | 2 / 4 / 5 / 4 | 17 | `Por completar` | `Por completar` | `Por completar` con la línea base de la reserva |
+| Q-07 | 2 / 3 / 4 / 3 | 14 | `Por completar` | `Por completar` | `Por completar` con la línea base del mapa |
+
+**Preguntas pospuestas que volverían a entrar.**
+
+| Pendiente | Condición para volver al backlog |
+| :--- | :--- |
+| Q-04 (LCP móvil menor que 2.5 s) | Cuando exista el seguimiento de la landing page (US-61) y el plan de 8.2.8 añada un evento de navegación más allá del hero |
+| R-04 (control del entorno de la habitación) | Cuando exista un control o un prototipo utilizable por huéspedes, y no solo el emulador `IoTEmulator` |
+| R-05 (check-in digital reduce 40 % el tiempo) | Cuando el check-in digital vuelva al backlog y se mida el tiempo actual de check-in |
+
+---
+
+<div style="page-break-after: always;"></div>
+
+## 8.5. Continuous Learning
+
+### 8.5.1. Shareback Session Artifacts: Learning Workflow
+
+El aprendizaje se comparte en una sesión de *shareback* al cerrar cada experimento. Cada resultado se convierte en un aprendizaje, una decisión y la siguiente pregunta; los dos escenarios se redactan antes de medir y no son resultados observados.
+
+| Experimento | Escenario | Resultado | Aprendizaje | Decisión | Siguiente pregunta |
+| :-: | :--- | :--- | :--- | :--- | :--- |
+| E-01 | Si se confirma | El formulario corto alcanza la meta sin deteriorar M-07 más de lo tolerado | La cantidad de campos obligatorios frenaba el envío | Adoptar el formulario corto | ¿Las solicitudes cortas avanzan igual en el seguimiento comercial? |
+| E-01 | Si no | No hay mejora suficiente o las solicitudes pierden calidad | La fricción principal no está en los campos, o no compensa el dato perdido | Mantener el formulario actual | ¿Cuántos visitantes llegan a `#demo` (M-02) y qué los detiene? |
+| E-02 | Si se confirma | El resumen alcanza la meta sin superar el límite de M-08 | Ver las noches y el total reduce la duda antes de confirmar | Adoptar el resumen y evaluarlo para móvil | ¿El resumen también mejora la reserva móvil? |
+| E-02 | Si no | No hay mejora suficiente o sube la cancelación sin pago | El abandono ocurre en otro paso o por otra causa | Mantener el flujo actual | ¿En qué paso abandonan (Q-06)? ¿Falta indicar la habitación elegida (6.3.3, problema 3)? |
+| E-03 | Si se confirma | El ahorro es de al menos 15 s y M-06 no supera el límite | Filtrar y actuar desde el mapa acelera la operación | Adoptar los filtros y el cambio rápido | ¿El ahorro se mantiene durante un turno real? |
+| E-03 | Si no | El ahorro es menor o aumentan los rechazos | La demora está en otra parte o el cambio rápido induce errores | Mantener el mapa actual o conservar solo la parte que ayudó | ¿Qué paso de la tarea consume más tiempo (Q-07)? |
+
+```mermaid
+flowchart LR
+    Q[Pregunta priorizada] --> D[Diseño del experimento]
+    D --> E[Ejecución en producción o en sesión]
+    E --> R[Resultado]
+    R --> A[Aprendizaje compartido]
+    A --> C{Decisión: adoptar, descartar o iterar}
+    C --> N[Siguiente pregunta]
+    N --> B[Re-puntuar el Question Backlog]
+    B --> Q
+```
+
+**Acta de la sesión de *shareback*.**
+
+| Campo | E-01 | E-02 | E-03 |
+| :--- | :--- | :--- | :--- |
+| Fecha | `Por completar` | `Por completar` | `Por completar` |
+| Asistentes | `Por completar` | `Por completar` | `Por completar` |
+| Evidencia presentada (reporte, capturas, video) | `Por completar` | `Por completar` | `Por completar` |
+| Resultado | `Por completar` | `Por completar` | `Por completar` |
+| Aprendizaje | `Por completar` | `Por completar` | `Por completar` |
+| Decisión y responsable | `Por completar` | `Por completar` | `Por completar` |
+| Siguiente pregunta | `Por completar` | `Por completar` | `Por completar` |
+
+---
+
+<div style="page-break-after: always;"></div>
+
+## 8.6. To-Be Software Platform Pre-launch
+
+### 8.6.1. About-the-Product Intro Video
+
+El video *About-the-Product* presenta SmartStay a quienes visitan la landing page y a quienes usarán las aplicaciones. La versión existente (5.3) muestra una demostración funcional del producto: inicio de sesión, panel del administrador y gestión de habitaciones y reservas. No incluye las variantes To-Be, que todavía no están implementadas.
+
+| Campo | Contenido |
+| :--- | :--- |
+| Captura del video | `Por completar` |
+| URL en OneDrive | `Por completar` |
+| URL en YouTube | https://youtu.be/34tPgoDW-wY |
+| Duración | 07:18 |
+| Testimonio positivo de una persona entrevistada | `Por completar` |
+
+> **Pendiente:** el Anexo C del enunciado pide un video de 1 a 3 minutos, con al menos una opinión por segmento objetivo. La versión publicada dura 07:18, por lo que debe editarse antes del lanzamiento.
+
+### 8.6.2. Resumen usando Gees FrameWork
+
+> **Por completar:** confirmar con el docente qué marco corresponde a «Gees». El enunciado solo nombra la sección y no define el marco.
+
+---
+
+<div style="page-break-after: always;"></div>
+
+## Matriz de Evaluación Ética y de Impacto
+
+La matriz evalúa SmartStay y sus experimentos. La magnitud (alta, media o baja) es una valoración cualitativa a partir de lo documentado en el informe; no es una medición. Los signos (+) y (−) distinguen impactos positivos de riesgos.
+
+| Dimensión | Identificación de Riesgos e Impactos (+ y −) | Evaluación del Impacto (a quién afecta y magnitud) | Estrategias de Mitigación y Acciones de Diseño |
+| :--- | :--- | :--- | :--- |
+| Salud pública y seguridad | (+) El personal usa un segundo factor de autenticación y la cuenta se bloquea 15 minutos tras 5 intentos fallidos (US-02).<br>(−) Un acceso indebido o un estado de habitación erróneo puede exponer datos o asignar una habitación que no está lista.<br>(−) El análisis estático dejó pendiente retirar una contraseña de respaldo en `AppDbContextFactory` (6.2.1). | Huéspedes, personal y hoteles. Magnitud alta. | Mantener el doble factor y el bloqueo; conservar las reglas de transición de estado en el cambio rápido (US-65) y vigilar M-06; retirar la contraseña de respaldo. |
+| Inclusión y accesibilidad | (+) La landing page obtiene 97 en accesibilidad en Lighthouse (09/11/2026).<br>(−) El login web obtiene 88: contraste insuficiente, atributos `aria-*` que no coinciden con sus roles y falta del elemento `main` (7.4.2 y 6.3.3). | Personas con baja visión o que usan tecnologías de apoyo, en ambos segmentos. Magnitud media: afecta la puerta de entrada a la aplicación. | Corregir el contraste a 4.5:1, los roles ARIA y el elemento `main`; exigir al menos 90 (umbral propuesto en 7.4.1); revisar la accesibilidad de cada variante antes de activarla. |
+| Impacto social y cultural | (+) Reservar sin ayuda puede reducir esperas: el 75 % de los 4 huéspedes entrevistados señaló las esperas en recepción como principal frustración (Capítulo II).<br>(−) Experimentar con personas reales sin informarlas puede dañar la confianza.<br>(−) Medir tiempos por tarea puede percibirse como vigilancia del personal. | Huéspedes y personal. Magnitud media. | Ninguna variante oculta precios, condiciones ni advertencias, y ninguna persona entra en dos experimentos sobre el mismo tema (8.2.6); informar la medición en los términos y condiciones; medir E-03 en sesiones con consentimiento para evaluar la interfaz y no a las personas. |
+| Impacto económico | (+) Una mayor conversión de demostraciones y reservas, y una operación más ágil, beneficiarían a hoteles pequeños.<br>(−) Un falso positivo haría adoptar un cambio que no mejora, y un falso negativo, descartar una mejora útil (8.2.5).<br>(−) Un cobro o un reembolso incorrecto afecta al huésped y al hotel. | Hoteles, huéspedes y el equipo. Magnitud alta para los pagos y media para las decisiones de producto. | α = 0.05, potencia de 80 % y sin detener antes de alcanzar la muestra (8.2.5); métricas de control M-06, M-07 y M-08; pruebas automatizadas de reservas y pagos (6.1). |
+| Impacto ambiental (antrópico) | (+) El plan gratuito de Render suspende la API cuando no se usa.<br>(−) `scheduler.yml` la despierta cada hora y cada arranque en frío consume cómputo y tarda unos 26 s (7.4).<br>(−) El LCP móvil de 4.7 s (landing) y 4.4 s (login) y los recursos sin uso implican transferir y procesar más de lo necesario. | Entorno y personas con equipos o datos móviles limitados. Magnitud baja por la escala actual; el consumo energético no se ha medido. | Reducir imágenes, JavaScript y CSS sin uso (R-10, Q-04); revisar la frecuencia de las tareas programadas; registrar solo los eventos necesarios y borrarlos tras el análisis (8.2.8). |
+| Enfoque global | (+) Un servicio web y móvil, con textos en español e inglés en la web, puede atender a viajeros de distintos países.<br>(−) La landing page, la aplicación web y la API se alojan en proveedores extranjeros (Vercel y Render, con la API en la región de Oregon), lo que implica tratar datos fuera del Perú.<br>(−) Otros países aplican reglas de privacidad distintas. | Huéspedes nacionales y extranjeros. Magnitud media. | Cumplir la Ley N.º 29733 con datos mínimos y eventos anónimos, sin datos personales en la landing page; declarar proveedores y ubicación en los términos y condiciones; revisar la normativa antes de operar en otro país. |
+| Revelación de peligros y responsabilidad | (+) La auditoría de dependencias del CI detectó paquetes vulnerables en el backend, que se corrigieron (`f875916` y `abbd1c8`, este último tras bloquear el *pull request* #14).<br>(−) `npm audit` encontró vulnerabilidades altas en el frontend y la landing page el 09/11/2026 y la corrección no estaba integrada (6.2.1).<br>(−) Los términos y condiciones están redactados, pero pendientes de revisión y publicación (5.2.4). | Hoteles y huéspedes. Magnitud alta. | Integrar `npm audit fix` y automatizar la auditoría en los repositorios web; publicar los términos antes de experimentar; comunicar las limitaciones conocidas y no presentar supuestos como resultados, en línea con los códigos de ética de ACM/IEEE-CS y del CIP. |
