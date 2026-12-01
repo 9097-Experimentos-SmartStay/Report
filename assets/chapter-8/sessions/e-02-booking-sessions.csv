@@ -1,0 +1,11 @@
+participant,order,time_a_s,time_b_s,knows_total_a,knows_total_b,wrong_booking_a,wrong_booking_b,notes
+H1,AB,,,,,,,
+H2,BA,,,,,,,
+H3,AB,,,,,,,
+H4,BA,,,,,,,
+H5,AB,,,,,,,
+H6,BA,,,,,,,
+H7,AB,,,,,,,
+H8,BA,,,,,,,
+H9,AB,,,,,,,
+H10,BA,,,,,,,

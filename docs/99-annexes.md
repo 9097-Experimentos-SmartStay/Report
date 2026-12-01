@@ -14,7 +14,41 @@ Como recomendaciones, se propone ejecutar las sesiones cruzadas de E-02 (reserva
 
 ### Video App Validation
 
-El equipo documenta aquí la prueba de la aplicación móvil con usuarios, distribuida con Firebase App Distribution. La sesión todavía no se ha realizado.
+El equipo documenta aquí la prueba de la aplicación móvil con usuarios. El APK de la versión 1.0.0 está publicado en https://github.com/9097-Experimentos-SmartStay/mobile/releases/tag/v1.0.0 y se descarga desde la landing page; para la sesión se distribuye a los participantes con Firebase App Distribution. La sesión todavía no se ha realizado.
+
+| Campo | Contenido |
+| :--- | :--- |
+| Captura del video | `Por completar` |
+| URL en Microsoft Stream | `Por completar` |
+| Duración | `Por completar` |
+| Participantes y dispositivos | `Por completar` |
+| Resumen de hallazgos | `Por completar` |
+
+### Video About-The-Team
+
+El video *About-The-Team* resume el proceso de trabajo del equipo con escenas de sesiones reales, narración en voz en off y el testimonio ante cámara de cada integrante sobre las actividades que realizó, los *outcomes* logrados y las competencias desarrolladas. Su nombre de archivo sigue la nomenclatura `upc-pre-202620-1asi0732-9097-movildev-about-the-team-sprint-<n>.mp4`, y la versión de YouTube se incrusta en la sección «Nosotros» de la landing page.
+
+**Resumen.** `Por completar`
+
+**Pauta de secuencias de contenido.**
+
+| Inicio (hh:mm:ss) | Sección | Contenido |
+| :-: | :--- | :--- |
+| `Por completar` | Introducción | Presentación de Movildev y de SmartStay |
+| `Por completar` | Proceso de trabajo | Escenas de sesiones de trabajo del equipo, con voz en off |
+| `Por completar` | Retrospectiva del grupo | Qué funcionó, qué se mejoraría y resultados del ciclo (unos 5 minutos) |
+| `Por completar` | Testimonio: Bonifacio Jaramillo, Samuel Jesus | Actividades, *outcomes* y competencias (unos 1 minuto) |
+| `Por completar` | Testimonio: Galindo Manuel, Alejandro Manuel | Actividades, *outcomes* y competencias (unos 1 minuto) |
+| `Por completar` | Testimonio: Ponce Perales, Alberto Alejandro | Actividades, *outcomes* y competencias (unos 1 minuto) |
+| `Por completar` | Testimonio: Sulca Sanchez, Piero Angel | Actividades, *outcomes* y competencias (unos 1 minuto) |
+| `Por completar` | Testimonio: Verona Flores, Ítalo Sebastián | Actividades, *outcomes* y competencias (unos 1 minuto) |
+
+| Campo | Contenido |
+| :--- | :--- |
+| Cuadro representativo del video | `Por completar` |
+| URL en Microsoft Stream | `Por completar` |
+| URL en YouTube (incrustada en la landing page) | `Por completar` |
+| Duración | `Por completar` |
 
 ## Bibliografía
 
