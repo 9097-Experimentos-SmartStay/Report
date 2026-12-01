@@ -625,7 +625,7 @@ Como todavía no hay sesiones con usuarios (6.3.2), el equipo realizó una **ins
 | 3 | El formulario de reserva no muestra la habitación elegida | 3 | Aviso «Reservando la habitación 101 de Casa Ungurahui Hotel Boutique» sobre el formulario | `921da78` (`frontend`) | Corregido el 01/12/2026 |
 | 5 | Filtro por tipo vacío y con la etiqueta debajo | 2 | Etiqueta sobre el campo y «Todos los tipos» como valor inicial | `921da78` (`frontend`) | Corregido el 01/12/2026 |
 | 6 | Buscador de hoteles sin etiqueta y con el ícono fuera | 2 | Etiqueta visible e ícono dentro del campo | `921da78` (`frontend`) | Corregido el 01/12/2026 |
-| 7 | Habitaciones sin foto; un hotel con una captura de documento como foto | 2 | Las habitaciones muestran la foto de su hotel (no existe foto por habitación) y la imagen de respaldo ya no se deforma | `921da78` (`frontend`) | Corregido en parte: la foto del hotel la reemplaza su administrador desde la aplicación |
+| 7 | Habitaciones sin foto; un hotel con una captura de documento como foto | 2 | Cada habitación muestra una foto referencial de su tipo (Simple, Doble, Matrimonial, Suite y Bungalow), rotulada «Foto referencial», y la imagen de respaldo de los hoteles ya no se deforma | `921da78`, `2159f7a` (`frontend`) | Corregido en parte: las fotos de los hoteles las sube su administrador desde la aplicación |
 | 8 | Título desalineado en móvil | 1 | El encabezado ocupa todo el ancho en móvil | `921da78` (`frontend`) | Corregido el 01/12/2026 |
 | 1 | Hotel de prueba visible para el huésped | 3 | Eliminar el hotel de prueba desde el panel del administrador | — | Pendiente: es un dato de producción, no un cambio de código |
 
