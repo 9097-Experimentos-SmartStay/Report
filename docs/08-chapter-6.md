@@ -793,7 +793,7 @@ Heurística violada: Usability - Consistencia y estándares
 | # | Hallazgo | Severidad | Cambio propuesto | Commit | Estado |
 | :-: | :--- | :-: | :--- | :-: | :--- |
 | 1 | «Descargar la app» sin app | 2 | Se publicó el APK de la app móvil como *release* `v1.0.0` del repositorio `mobile` y el botón descarga el último *release* | `e552953` (`landing-page`) | Corregido el 01/12/2026 |
-| 2 | Ocho campos obligatorios en la demo | 2 | Solo nombre, correo y hotel obligatorios; requiere revisar la validación de la API | `Por completar` | Pendiente |
+| 2 | Ocho campos obligatorios en la demo | 2 | Solo nombre, correo y hotel obligatorios | — | Pendiente: la base de datos exige esos campos, por lo que el cambio necesita una migración; se programa para el siguiente *release* |
 | 3 | Metas de ROI como resultados | 2 | Título «nuestras metas» y «Meta:» delante de cada cifra | `e552953` (`landing-page`) | Corregido el 01/12/2026 |
 | 4 | Casos ilustrativos | 1 | La sección se titula «Cómo se aplica SmartStay» y el subtítulo indica que los casos son ilustrativos | `e552953` (`landing-page`) | Corregido el 01/12/2026 |
 | 5 | Enlaces pequeños en el pie móvil | 1 | Los enlaces del pie miden 28 px de alto | `e552953` (`landing-page`) | Corregido el 01/12/2026 |
