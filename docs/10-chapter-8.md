@@ -428,12 +428,12 @@ Cada mejora de la versión B es un incremento de software y recorre el mismo pip
 
 | Sprint # | User Story Id | User Story Title | Task Id | Task Title | Description | Estimation (Hours) | Assigned To | Status |
 | :-: | :-: | :--- | :-: | :--- | :--- | :-: | :--- | :-: |
-| 4 | US-60 | Fast mobile landing page | T-60.1 | Medir la línea base | Medir A y B con Lighthouse móvil, 15 ejecuciones alternadas por versión | 2 | `Por completar` | Done |
-| 4 | US-60 | Fast mobile landing page | T-60.2 | Optimizar la imagen del hero | Servir la foto del hero desde la landing en WebP, en cuatro tamaños (640 a 1600 px), como `<img>` con `srcset` y `fetchpriority="high"` | 3 | `Por completar` | Done |
-| 4 | US-60 | Fast mobile landing page | T-60.3 | Alojar las fuentes | Servir Montserrat y Open Sans desde la landing (subconjunto latino, WOFF2) con `preload`, sin la hoja de estilos bloqueante de Google Fonts | 2 | `Por completar` | Done |
-| 4 | US-60 | Fast mobile landing page | T-60.4 | Volver a medir | Repetir las 15 ejecuciones alternadas con el mismo script y analizar | 2 | `Por completar` | Done |
-| 4 | US-62 | Room map with status filter and quick change | T-62.1 | Filtrar el mapa por estado | Convertir la leyenda en filtros con conteo, opción «Todas» y mensaje cuando no hay habitaciones en ese estado | 4 | `Por completar` | Done |
-| 4 | US-62 | Room map with status filter and quick change | T-62.2 | Probar el filtro | Pruebas unitarias de `RoomMap.roomsWithStatus` | 1 | `Por completar` | Done |
+| 4 | US-60 | Fast mobile landing page | T-60.1 | Medir la línea base | Medir A y B con Lighthouse móvil, 15 ejecuciones alternadas por versión | 2 | Sulca Sanchez, Piero Angel | Done |
+| 4 | US-60 | Fast mobile landing page | T-60.2 | Optimizar la imagen del hero | Servir la foto del hero desde la landing en WebP, en cuatro tamaños (640 a 1600 px), como `<img>` con `srcset` y `fetchpriority="high"` | 3 | Sulca Sanchez, Piero Angel | Done |
+| 4 | US-60 | Fast mobile landing page | T-60.3 | Alojar las fuentes | Servir Montserrat y Open Sans desde la landing (subconjunto latino, WOFF2) con `preload`, sin la hoja de estilos bloqueante de Google Fonts | 2 | Sulca Sanchez, Piero Angel | Done |
+| 4 | US-60 | Fast mobile landing page | T-60.4 | Volver a medir | Repetir las 15 ejecuciones alternadas con el mismo script y analizar | 2 | Sulca Sanchez, Piero Angel | Done |
+| 4 | US-62 | Room map with status filter and quick change | T-62.1 | Filtrar el mapa por estado | Convertir la leyenda en filtros con conteo, opción «Todas» y mensaje cuando no hay habitaciones en ese estado | 4 | Sulca Sanchez, Piero Angel | Done |
+| 4 | US-62 | Room map with status filter and quick change | T-62.2 | Probar el filtro | Pruebas unitarias de `RoomMap.roomsWithStatus` | 1 | Sulca Sanchez, Piero Angel | Done |
 | 4 | US-62 | Room map with status filter and quick change | T-62.3 | Sesiones de E-03 | Diez sesiones cruzadas con cuatro tareas por versión | 10 | `Por completar` | To-do |
 | 4 | US-61 | Booking by dates with total summary | T-61.1 | Sesiones de E-02 | Diez sesiones cruzadas con una reserva por versión | 10 | `Por completar` | To-do |
 | 4 | US-63 | Demo requests stored by the backend | T-63.1 | Verificar M-10 | Enviar diez solicitudes de prueba en cada versión y revisar el registro | 1 | `Por completar` | To-do |
@@ -528,7 +528,15 @@ La primera tabla cuenta los commits de código desde el 09/11/2026 en todas las 
 2. Todos los commits de código del periodo pertenecen a un solo integrante. No se cumple el requisito de que todos participen en la implementación de cada producto; las tareas de 8.3.3.1 deben repartirse de modo que cada integrante tenga commits propios.
 3. En el backend, estos cambios llegaron a `main` mediante los *pull requests* #14 y #15, y la ejecución de CI sobre `main` del 10/11/2026 terminó con éxito.
 
-> **Por completar (captura):** *Insights → Contributors* de `backend`, `frontend`, `mobile` y `landing-page` para el periodo de TB2.
+*Insights → Contributors* de GitHub para el periodo de TB2 (09/11/2026 al 01/12/2026). GitHub cuenta solo los commits que llegaron a `main`, sin fusiones; la tabla anterior cuenta todas las ramas, por eso los totales pueden diferir.
+
+![Contributors de backend](../assets/chapter-8/insights/contributors-backend.jpg)
+
+![Contributors de frontend](../assets/chapter-8/insights/contributors-frontend.jpg)
+
+![Contributors de mobile](../assets/chapter-8/insights/contributors-mobile.jpg)
+
+![Contributors de landing-page](../assets/chapter-8/insights/contributors-landing-page.jpg)
 
 ### 8.3.4. To-Be Validation Interviews
 
