@@ -615,6 +615,14 @@ Como todavía no hay sesiones con usuarios (6.3.2), el equipo realizó una **ins
 
 > **Pendiente:** la misma evaluación con el panel de administrador y personal, la aplicación móvil y las sesiones con usuarios de 6.3.2.
 
+**Seguimiento de los hallazgos.** La evaluación anterior registra el estado del producto al 09/11/2026 y no se modifica. Esta tabla registra las correcciones posteriores.
+
+| # | Hallazgo | Severidad | Corrección | Commit | Estado |
+| :-: | :--- | :-: | :--- | :-: | :--- |
+| 4 | Accesibilidad del login | 3 | El campo de contraseña ya no declara un menú emergente que no existe (`aria-expanded`, `aria-haspopup`) y los enlaces usan naranja 700, con contraste de 5.2:1 | `fb13fb7` (`frontend`) | Corregido el 01/12/2026: Lighthouse móvil en producción pasó de 90 a **100** en accesibilidad |
+| 9 | SEO del login | 2 | `meta description` en la aplicación y `robots.txt` servido como archivo estático | `fb13fb7` (`frontend`) | Corregido el 01/12/2026: Lighthouse móvil en producción pasó de 83 a **100** en SEO |
+| 1, 2, 3, 5, 6, 7, 8 | Portal del huésped | 1 a 3 | — | — | Pendiente de corrección |
+
 --- | :--- |
 | Encabezado | Carrera, curso, NRC, profesores, auditor (SmartStay Team) y clientes que participan en la sesión |
 | Site o app a evaluar | Landing Page, aplicación web y aplicación móvil de SmartStay |
