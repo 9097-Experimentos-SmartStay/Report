@@ -6001,7 +6001,27 @@ Como todavía no hay sesiones con usuarios (6.3.2), el equipo realizó una **ins
 | :-: | :--- | :-: | :--- | :-: | :--- |
 | 4 | Accesibilidad del login | 3 | El campo de contraseña ya no declara un menú emergente que no existe (`aria-expanded`, `aria-haspopup`) y los enlaces usan naranja 700, con contraste de 5.2:1 | `fb13fb7` (`frontend`) | Corregido el 01/12/2026: Lighthouse móvil en producción pasó de 90 a **100** en accesibilidad |
 | 9 | SEO del login | 2 | `meta description` en la aplicación y `robots.txt` servido como archivo estático | `fb13fb7` (`frontend`) | Corregido el 01/12/2026: Lighthouse móvil en producción pasó de 83 a **100** en SEO |
-| 1, 2, 3, 5, 6, 7, 8 | Portal del huésped | 1 a 3 | — | — | Pendiente de corrección |
+| 2 | Las habitaciones no indican su hotel | 3 | Cada tarjeta muestra el hotel y la ciudad, y se puede filtrar por hotel; la tarjeta de un hotel abre sus habitaciones | `921da78` (`frontend`) | Corregido el 01/12/2026 |
+| 3 | El formulario de reserva no muestra la habitación elegida | 3 | Aviso «Reservando la habitación 101 de Casa Ungurahui Hotel Boutique» sobre el formulario | `921da78` (`frontend`) | Corregido el 01/12/2026 |
+| 5 | Filtro por tipo vacío y con la etiqueta debajo | 2 | Etiqueta sobre el campo y «Todos los tipos» como valor inicial | `921da78` (`frontend`) | Corregido el 01/12/2026 |
+| 6 | Buscador de hoteles sin etiqueta y con el ícono fuera | 2 | Etiqueta visible e ícono dentro del campo | `921da78` (`frontend`) | Corregido el 01/12/2026 |
+| 7 | Habitaciones sin foto; un hotel con una captura de documento como foto | 2 | Las habitaciones muestran la foto de su hotel (no existe foto por habitación) y la imagen de respaldo ya no se deforma | `921da78` (`frontend`) | Corregido en parte: la foto del hotel la reemplaza su administrador desde la aplicación |
+| 8 | Título desalineado en móvil | 1 | El encabezado ocupa todo el ancho en móvil | `921da78` (`frontend`) | Corregido el 01/12/2026 |
+| 1 | Hotel de prueba visible para el huésped | 3 | Eliminar el hotel de prueba desde el panel del administrador | — | Pendiente: es un dato de producción, no un cambio de código |
+
+**Lighthouse con la sesión iniciada.** Para medir las pantallas internas, Lighthouse se ejecutó en modo móvil sobre la compilación de producción del frontend, con una sesión de huésped y la API local cargada con los datos de demostración del backend. Antes de las correcciones fallaban el contraste del texto naranja y de los avisos, el orden de los títulos, los nombres accesibles de dos controles, la proporción de las imágenes y un error en la consola en cada página (la API respondía 404 cuando el usuario no tenía foto de perfil).
+
+| Pantalla | Rendimiento | Accesibilidad | Buenas prácticas | SEO |
+| :--- | :-: | :-: | :-: | :-: |
+| Inicio del huésped | 98 → 98 | 94 → **100** | 96 → **100** | 66 → **100** |
+| Hoteles | 89 → 99 | 94 → **100** | 93 → **100** | 66 → **100** |
+| Habitaciones | 97 → 98 | 92 → **100** | 96 → **100** | 66 → **100** |
+| Detalle de habitación | — → 99 | — → **100** | — → **100** | — → **100** |
+| Reservar | 99 → 99 | 96 → **100** | 96 → **100** | 66 → **100** |
+| Mis reservas | 98 → 98 | 93 → **100** | 96 → **100** | 66 → **100** |
+| Clima de mi habitación | 99 → 99 | 95 → **100** | 96 → **100** | 66 → **100** |
+
+El detalle de habitación no tiene valor previo porque la primera medición usó un identificador inexistente. El 100 en buenas prácticas en producción depende de que la API responda 204 cuando el usuario no tiene foto de perfil (*pull request* #16 del repositorio `backend`, pendiente de aprobación).
 
 --- | :--- |
 | Encabezado | Carrera, curso, NRC, profesores, auditor (SmartStay Team) y clientes que participan en la sesión |
