@@ -448,7 +448,11 @@ La landing page aloja E-01 (US-60) y la verificación de Q-04 (US-63).
 | `landing-page` | `main` | `a0df51b` | build: migrate the landing to Vite and a compiled Tailwind CSS build | 18/09/2026 |
 | `landing-page` | `main` | `f2a1657` | feat(us-27): add demo request form with validation, api submit and cal.com scheduling | 18/09/2026 |
 
-> **Por completar (captura):** informe de Lighthouse móvil de la versión A frente al de la versión B.
+Métricas de Lighthouse en modo móvil de la ejecución mediana de cada versión (ronda 2 de E-01). Los informes completos están en `assets/chapter-8/e-01/lighthouse-report-A.html` y `lighthouse-report-B.html`.
+
+![Lighthouse móvil, versión A (LCP 4.8 s)](../assets/chapter-8/e-01/lighthouse-metrics-A.png)
+
+![Lighthouse móvil, versión B (LCP 2.3 s)](../assets/chapter-8/e-01/lighthouse-metrics-B.png)
 
 #### 8.3.3.3. Implemented To-Be Frontend-Web Application Evidence
 
@@ -490,7 +494,7 @@ La primera tabla cuenta los commits de código desde el 09/11/2026 en todas las 
 | Bonifacio Jaramillo, Samuel Jesus | `Samuel`, `samuelbonifacio015` | 0 | 0 | 0 | 0 | 0 |
 | Galindo Manuel, Alejandro Manuel | `Alejandro` | 0 | 0 | 0 | 0 | 0 |
 | Ponce Perales, Alberto Alejandro | `Alberto Alejandro Ponce Perales` | 0 | 0 | 0 | 0 | 0 |
-| Sulca Sanchez, Piero Angel | `psulca` | 6 | 3 | 2 | 0 | 11 |
+| Sulca Sanchez, Piero Angel | `psulca` | 6 | 4 | 2 | 2 | 14 |
 | Verona Flores, Ítalo Sebastián | `okami`, `Italo Verona`, `Italo Sebastian Verona Flores` | 0 | 0 | 0 | 0 | 0 |
 
 | Repository | Branch | Commit Id | Commit Message | Committed on |
@@ -506,10 +510,13 @@ La primera tabla cuenta los commits de código desde el 09/11/2026 en todas las 
 | `frontend` | `develop` | `94a390e` | build: add vitest and jsdom for integration tests against a local backend | 09/11/2026 |
 | `mobile` | `main` | `3d91728` | refactor(tests): trim redundant comments in integration test | 09/11/2026 |
 | `mobile` | `main` | `ae08187` | test: add guest account flow integration test against the real backend | 09/11/2026 |
+| `landing-page` | `develop`, `main` | `2a45973` | perf: serve the hero image and fonts from the landing to cut mobile LCP | 01/12/2026 |
+| `landing-page` | `develop`, `main` | `e552953` | fix: address the UX audit findings on the landing page | 01/12/2026 |
+| `frontend` | `develop`, `main` | `141b370` | feat(accommodations): filter the room map by status | 01/12/2026 |
 
 **Interpretación.**
 
-1. Los 11 commits del periodo son de pruebas, integración continua y dependencias. Las mejoras To-Be de US-60 (landing) y US-62 (filtro del mapa) se implementaron después de este corte y se agregan a la tabla cuando se integren: `Por completar`.
+1. De los 14 commits del periodo, 11 son de pruebas, integración continua y dependencias, y 3 implementan historias To-Be: la optimización de la landing (US-60), las correcciones de la auditoría de 6.4.2 y el filtro del mapa de habitaciones (US-62). Los tres llegaron a `main` y están desplegados.
 2. Todos los commits de código del periodo pertenecen a un solo integrante. No se cumple el requisito de que todos participen en la implementación de cada producto; las tareas de 8.3.3.1 deben repartirse de modo que cada integrante tenga commits propios.
 3. En el backend, estos cambios llegaron a `main` mediante los *pull requests* #14 y #15, y la ejecución de CI sobre `main` del 10/11/2026 terminó con éxito.
 
@@ -639,6 +646,8 @@ Las sesiones no se han realizado. Se completa una fila por persona; los tiempos 
 
 #### E-02: tiempo para completar una reserva
 
+Los tiempos se anotan durante las sesiones en `assets/chapter-8/sessions/e-02-booking-sessions.csv` y se analizan con `python3 analyze_sessions.py e-02 e-02-booking-sessions.csv`, que aplica las pruebas y la regla de decisión de esta sección.
+
 Pendiente de las 10 sesiones cruzadas de 8.3.4. Análisis previsto: prueba t pareada a una cola sobre d = tiempo<sub>A</sub> − tiempo<sub>B</sub> de cada participante; H1: μ<sub>d</sub> > 0 y H1': μ<sub>B</sub> < 0.7 μ<sub>A</sub>. Si las diferencias son muy asimétricas, prueba de rangos con signo de Wilcoxon. Control: M-06 de B no mayor que el de A.
 
 | Participante | Orden | Tiempo A (s) | Tiempo B (s) | d = A − B (s) | Conoce el total en A | Conoce el total en B | Reserva correcta A / B |
@@ -646,6 +655,8 @@ Pendiente de las 10 sesiones cruzadas de 8.3.4. Análisis previsto: prueba t par
 | H1 a H10 | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` | `Por completar` |
 
 #### E-03: tiempo para cambiar el estado de una habitación
+
+Los tiempos de las cuatro tareas por versión se anotan en `assets/chapter-8/sessions/e-03-room-status-sessions.csv` y se analizan con `python3 analyze_sessions.py e-03 e-03-room-status-sessions.csv`.
 
 Pendiente de las 10 sesiones cruzadas de 8.3.4. Se promedian las cuatro tareas de cada participante por versión y se aplica la prueba t pareada a una cola con H1: μ<sub>d</sub> > 0 y H1': μ<sub>B</sub> < 0.6 μ<sub>A</sub>. Control: M-09 de B ≤ 5 %.
 
