@@ -631,7 +631,7 @@ Como todavía no hay sesiones con usuarios (6.3.2), el equipo realizó una **ins
 
 La auditoría de experiencias de usuario es una evaluación cruzada entre grupos: SmartStay audita el producto de otro grupo y recibe la auditoría de un tercero sobre el suyo. Cada auditoría evalúa los productos desplegados con el formato de evaluación heurística del Anexo D del enunciado.
 
-> **Pendiente:** al momento de este avance el grupo no tiene asignado un grupo auditado ni ha recibido una auditoría. Las secciones siguientes se completan cuando se coordine el intercambio, y no se presentan datos de auditoría hasta contar con ellos.
+> **Pendiente:** 6.4.1 se completa con la información y el contenido de la auditoría del grupo auditado.
 
 ### 6.4.1. Auditoría realizada
 
@@ -651,16 +651,152 @@ Se incluirá el formato de evaluación heurística completo con las tareas evalu
 
 #### 6.4.2.1. Información del grupo auditor
 
-Se registrará el nombre del grupo que audita a SmartStay, sus integrantes y el contacto de coordinación.
+| Campo | Contenido |
+| :--- | :--- |
+| Grupo auditor | `Por completar` |
+| Producto del grupo auditor | `Por completar` |
+| Integrantes | `Por completar` |
+| Productos de SmartStay evaluados | Landing Page: https://smartstay-movildev-landing.vercel.app |
 
 #### 6.4.2.2. Cronograma de auditoría recibida
 
-Se registrará la fecha, la hora, la modalidad y los participantes de cada sesión.
+| Fecha | Modalidad | Producto evaluado | Dispositivos |
+| :-: | :--- | :--- | :--- |
+| 01/12/2026 | Inspección del sitio en producción | Landing Page | Navegador de escritorio (1366 × 800) y móvil (390 × 844) |
 
 #### 6.4.2.3. Contenido de auditoría recibida
 
-Se incluirá el formato de evaluación heurística recibido, con los problemas reportados sobre el Landing Page y las aplicaciones de SmartStay.
+| | |
+| :--- | :--- |
+| **CARRERA** | Ingeniería de Software |
+| **CURSO** | Diseño de Experimentos de Ingeniería de Software |
+| **NRC** | 9097 |
+| **PROFESORES** | Julio Manuel Noriega Melendez |
+| **AUDITOR** | `Por completar` |
+| **CLIENTE(S)** | `Por completar` |
+| **SITE o APP A EVALUAR** | SmartStay Landing Page: https://smartstay-movildev-landing.vercel.app |
+
+**Tareas a evaluar**
+
+El alcance de esta evaluación incluye la revisión de la usabilidad de las siguientes tareas:
+
+1. Entender la propuesta de valor desde el hero y elegir un perfil (administrador o huésped).
+2. Revisar los beneficios operativos y el retorno de inversión.
+3. Consultar los casos de éxito y filtrarlos por tipo de alojamiento.
+4. Comparar los planes y sus precios.
+5. Solicitar una demostración (se validó el formulario sin enviarlo).
+6. Descargar la aplicación.
+7. Navegar la página en un celular, incluido el pie de página.
+
+No están incluidas en esta versión de la evaluación las siguientes tareas:
+
+1. Agendar la demostración en el calendario después de enviar el formulario.
+2. Iniciar sesión o crear una cuenta en la aplicación web (evaluada en 6.3.3).
+3. La aplicación móvil.
+
+**Escala de severidad**
+
+| Nivel | Descripción |
+| :-: | :--- |
+| 1 | Problema superficial: puede ser fácilmente superado por el usuario u ocurre con muy poca frecuencia. No necesita ser arreglado a no ser que exista disponibilidad de tiempo. |
+| 2 | Problema menor: puede ocurrir un poco más frecuentemente o es un poco más difícil de superar para el usuario. Se le debería asignar una prioridad baja resolverlo de cara al siguiente *release*. |
+| 3 | Problema mayor: ocurre frecuentemente o los usuarios no son capaces de resolverlos. Es importante que sean corregidos y se les debe asignar una prioridad alta. |
+| 4 | Problema muy grave: un error de gran impacto que impide al usuario continuar con el uso de la herramienta. Es imperativo que sea corregido antes del lanzamiento. |
+
+**Tabla resumen**
+
+| # | Problema | Escala de severidad | Heurística / principio violado(a) |
+| :-: | :--- | :-: | :--- |
+| 1 | El botón «Descargar la app» se presenta como una acción disponible, pero solo muestra el aviso «Próximamente» | 2 | Usability: Correspondencia entre el sistema y el mundo real |
+| 2 | El formulario de demostración exige ocho campos, incluidos «Cargo» y «¿Cómo nos conociste?» | 2 | Usability: Flexibilidad y eficiencia de uso |
+| 3 | Las cifras de ROI (−40 %, +15 %, +20 %) se muestran como resultados; que son metas solo se aclara en una nota de letra pequeña | 2 | Information Architecture: Is it credible? |
+| 4 | La sección «Resultados que puedes esperar» muestra cuatro casos ilustrativos, no clientes reales | 1 | Information Architecture: Is it credible? |
+| 5 | En el celular, los enlaces del pie de página miden 19 px de alto, por debajo del mínimo de 24 px para tocarlos | 1 | Inclusive Design: Proporciona experiencias comparables |
+| 6 | En el equipo fundador, un integrante aparece con sus iniciales y los demás con foto | 1 | Usability: Consistencia y estándares |
+
+**Descripción de problemas**
+
+**PROBLEMA #1: El botón «Descargar la app» no descarga nada**
+
+Severidad: 2
+
+Heurística violada: Usability - Correspondencia entre el sistema y el mundo real
+
+*Problema:* en «¿Listo para dar el siguiente paso?», el botón «Descargar la app» tiene el mismo peso que «Solicitar demo» y «Contactar a ventas». Al pulsarlo no se descarga nada: aparece el aviso «Próximamente: la app de SmartStay para huéspedes estará disponible en Android e iOS». En el perfil de huésped es el botón principal.
+
+![Aviso al pulsar «Descargar la app»](../assets/chapter-6/ux-audit/landing-profile-roi.jpg)
+
+*Recomendación:* mientras la app no esté publicada, rotular el botón como «App próximamente» o reemplazarlo por «Avísame cuando esté disponible».
+
+**PROBLEMA #2: El formulario de demostración pide más datos de los necesarios**
+
+Severidad: 2
+
+Heurística violada: Usability - Flexibilidad y eficiencia de uso
+
+*Problema:* para pedir una demostración hay que completar nombre, apellido, nombre del hotel, cargo, correo, tipo de alojamiento, número de habitaciones y «¿Cómo nos conociste?». Los mensajes de error son claros, pero ocho campos obligatorios alargan el primer contacto y algunos (cargo, origen) no son necesarios para agendar la llamada.
+
+![Formulario de demostración con los campos obligatorios vacíos](../assets/chapter-6/ux-audit/landing-demo-form-errors.jpg)
+
+*Recomendación:* dejar como obligatorios solo nombre, correo y nombre del hotel, y pedir el resto durante la llamada o como opcional.
+
+**PROBLEMA #3: Las metas de ROI parecen resultados**
+
+Severidad: 2
+
+Heurística violada: Information Architecture - Is it credible?
+
+*Problema:* el bloque «Retorno de inversión (ROI)» muestra «−40 %», «+15 %» y «+20 %» en letra grande, como resultados obtenidos. Solo la nota inferior, en letra pequeña, aclara que son metas de las hipótesis Lean UX. Un administrador que lee rápido se queda con la cifra.
+
+*Recomendación:* añadir la palabra «Meta» junto a cada cifra o titular el bloque «Lo que buscamos lograr».
+
+**PROBLEMA #4: Los casos de éxito son ilustrativos**
+
+Severidad: 1
+
+Heurística violada: Information Architecture - Is it credible?
+
+*Problema:* la sección se titula «Resultados que puedes esperar», pero los cuatro casos llevan la etiqueta «Caso ilustrativo». La etiqueta es honesta, aunque el título promete más de lo que la sección muestra.
+
+![Casos de éxito con la etiqueta «Caso ilustrativo»](../assets/chapter-6/ux-audit/landing-stories.jpg)
+
+*Recomendación:* titular la sección «Cómo se aplica SmartStay» hasta publicar el primer caso real autorizado.
+
+**PROBLEMA #5: Enlaces pequeños en el pie de página móvil**
+
+Severidad: 1
+
+Heurística violada: Inclusive Design - Proporciona experiencias comparables
+
+*Problema:* en un celular de 390 px de ancho, los enlaces del pie («Para ti», «Producto», «Precios», «Iniciar sesión», etc.) miden 19 px de alto. Las pautas WCAG 2.2 (criterio 2.5.8) piden un área táctil de al menos 24 × 24 px, por lo que es fácil tocar el enlace equivocado.
+
+![Pie de página en móvil](../assets/chapter-6/ux-audit/landing-footer-mobile.jpg)
+
+*Recomendación:* aumentar el relleno vertical de los enlaces del pie hasta al menos 24 px de alto.
+
+**PROBLEMA #6: Fotos inconsistentes en el equipo fundador**
+
+Severidad: 1
+
+Heurística violada: Usability - Consistencia y estándares
+
+*Problema:* cuatro integrantes aparecen con foto y uno con un círculo con sus iniciales.
+
+*Recomendación:* usar foto para todos los integrantes o iniciales para todos.
+
+**Aspectos positivos observados:** el hero se entiende en una lectura y ofrece dos caminos claros (administrador u huésped); la página cambia entre español e inglés sin recargar; el formulario explica qué campo falta; todas las imágenes tienen texto alternativo; no hay desplazamiento horizontal en el celular; y el contenido principal aparece en 2.33 s en un celular simulado (E-01, 8.4.1).
+
+![Primera vista en móvil](../assets/chapter-6/ux-audit/landing-mobile-top.jpg)
 
 #### 6.4.2.4. Resumen de modificaciones para subsanar hallazgos
 
-Se presentará una tabla que relacione cada hallazgo recibido con el cambio realizado en el producto, el commit que lo implementó y el estado de la corrección.
+| # | Hallazgo | Severidad | Cambio propuesto | Commit | Estado |
+| :-: | :--- | :-: | :--- | :-: | :--- |
+| 1 | «Descargar la app» sin app | 2 | Se publicó el APK de la app móvil como *release* `v1.0.0` del repositorio `mobile` y el botón descarga el último *release* | `e552953` (`landing-page`) | Corregido el 01/12/2026 |
+| 2 | Ocho campos obligatorios en la demo | 2 | Solo nombre, correo y hotel obligatorios | — | Pendiente: la base de datos exige esos campos, por lo que el cambio necesita una migración; se programa para el siguiente *release* |
+| 3 | Metas de ROI como resultados | 2 | Título «nuestras metas» y «Meta:» delante de cada cifra | `e552953` (`landing-page`) | Corregido el 01/12/2026 |
+| 4 | Casos ilustrativos | 1 | La sección se titula «Cómo se aplica SmartStay» y el subtítulo indica que los casos son ilustrativos | `e552953` (`landing-page`) | Corregido el 01/12/2026 |
+| 5 | Enlaces pequeños en el pie móvil | 1 | Los enlaces del pie miden 28 px de alto | `e552953` (`landing-page`) | Corregido el 01/12/2026 |
+| 6 | Fotos inconsistentes del equipo | 1 | Foto del integrante faltante | `Por completar` | Pendiente: falta la foto |
+
+Las correcciones se desplegaron en producción el 01/12/2026 y se verificaron en el sitio publicado. Después de los cambios, el LCP móvil de la landing se mantuvo en 2.4 s (E-01, 8.4.1).
