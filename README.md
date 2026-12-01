@@ -7138,7 +7138,12 @@ La aplicación web aloja E-02 (US-61) y E-03 (US-62).
 
 | Repository | Branch | Commit Id | Commit Message | Committed on |
 | :--- | :--- | :-: | :--- | :-: |
-| `frontend` | `feature/room-map-status-filter` | `141b370` | feat(accommodations): filter the room map by status | 01/12/2026 |
+| `frontend` | `develop`, `main` | `141b370` | feat(accommodations): filter the room map by status | 01/12/2026 |
+| `frontend` | `develop`, `main` | `fb13fb7` | fix(iam): bring the login to full accessibility and SEO scores | 01/12/2026 |
+| `frontend` | `develop`, `main` | `921da78` | fix(guest): address the heuristic findings and reach full Lighthouse scores in the guest portal | 01/12/2026 |
+| `frontend` | `develop`, `main` | `2159f7a` | feat(guest): show a reference photo for each room type | 01/12/2026 |
+| `frontend` | `develop`, `main` | `87ec51f` | fix(ui): make forms full width and stop stretching photos | 01/12/2026 |
+| `frontend` | `develop`, `main` | `8dfea66` | fix(ui): lay out input groups with their addon inline | 01/12/2026 |
 | `frontend` | `develop` | `dab92d7` | feat(accommodations): room map with status colors, quick status changes and history | 18/09/2026 |
 | `frontend` | `develop` | `f6af423` | feat(bookings): let guests search free rooms, book them and follow payment and cancellation | 18/09/2026 |
 
@@ -7156,12 +7161,13 @@ El APK de esta versión se publicó como *release* `v1.0.0` del repositorio `mob
 
 #### 8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence
 
-La API sostiene el mapa de habitaciones (E-03), las reservas (E-02) y el registro de solicitudes de demostración (Q-04). Los cambios de TB2 no modificaron la API.
+La API sostiene el mapa de habitaciones (E-03), las reservas (E-02) y el registro de solicitudes de demostración (Q-04). En TB2, la API pasó a responder 204 cuando el usuario no tiene foto de perfil, para que la aplicación web no registre un error en cada página (*pull requests* #16 y #17).
 
 | Repository | Branch | Commit Id | Commit Message | Committed on |
 | :--- | :--- | :-: | :--- | :-: |
 | `backend` | `develop`, `main` | `66991c5` | feat(accommodations): room status history, hotel room map, staff notifications and overdue maintenance alerts | 18/09/2026 |
 | `backend` | `develop`, `main` | `5968a99` | feat(marketing): link the demo e-mails straight to the prefilled scheduling page | 18/09/2026 |
+| `backend` | `develop`, `main` | `0b4d0cc` | fix(iam): answer 204 when the user has no profile picture | 01/12/2026 |
 
 #### 8.3.3.6. Team Collaboration Insights
 
@@ -7172,7 +7178,7 @@ La primera tabla cuenta los commits de código desde el 09/11/2026 en todas las 
 | Bonifacio Jaramillo, Samuel Jesus | `Samuel`, `samuelbonifacio015` | 0 | 0 | 0 | 0 | 0 |
 | Galindo Manuel, Alejandro Manuel | `Alejandro` | 0 | 0 | 0 | 0 | 0 |
 | Ponce Perales, Alberto Alejandro | `Alberto Alejandro Ponce Perales` | 0 | 0 | 0 | 0 | 0 |
-| Sulca Sanchez, Piero Angel | `psulca` | 6 | 4 | 2 | 2 | 14 |
+| Sulca Sanchez, Piero Angel | `psulca` | 7 | 9 | 2 | 2 | 20 |
 | Verona Flores, Ítalo Sebastián | `okami`, `Italo Verona`, `Italo Sebastian Verona Flores` | 0 | 0 | 0 | 0 | 0 |
 
 | Repository | Branch | Commit Id | Commit Message | Committed on |
@@ -7191,10 +7197,12 @@ La primera tabla cuenta los commits de código desde el 09/11/2026 en todas las 
 | `landing-page` | `develop`, `main` | `2a45973` | perf: serve the hero image and fonts from the landing to cut mobile LCP | 01/12/2026 |
 | `landing-page` | `develop`, `main` | `e552953` | fix: address the UX audit findings on the landing page | 01/12/2026 |
 | `frontend` | `develop`, `main` | `141b370` | feat(accommodations): filter the room map by status | 01/12/2026 |
+| `frontend` | `develop`, `main` | `fb13fb7`, `921da78`, `2159f7a`, `87ec51f`, `8dfea66` | Correcciones de la evaluación heurística, accesibilidad y SEO (6.3.3) | 01/12/2026 |
+| `backend` | `develop`, `main` | `0b4d0cc` | fix(iam): answer 204 when the user has no profile picture | 01/12/2026 |
 
 **Interpretación.**
 
-1. De los 14 commits del periodo, 11 son de pruebas, integración continua y dependencias, y 3 implementan historias To-Be: la optimización de la landing (US-60), las correcciones de la auditoría de 6.4.2 y el filtro del mapa de habitaciones (US-62). Los tres llegaron a `main` y están desplegados.
+1. De los 20 commits del periodo, 11 son de pruebas, integración continua y dependencias, y 9 implementan mejoras To-Be: la optimización de la landing (US-60), las correcciones de la auditoría de 6.4.2, el filtro del mapa de habitaciones (US-62) y las correcciones de la evaluación heurística de 6.3.3 en el portal del huésped, el login y los formularios. Todos llegaron a `main` y están desplegados.
 2. Todos los commits de código del periodo pertenecen a un solo integrante. No se cumple el requisito de que todos participen en la implementación de cada producto; las tareas de 8.3.3.1 deben repartirse de modo que cada integrante tenga commits propios.
 3. En el backend, estos cambios llegaron a `main` mediante los *pull requests* #14 y #15, y la ejecución de CI sobre `main` del 10/11/2026 terminó con éxito.
 
