@@ -221,3 +221,59 @@ Link: [Video-About-The-Product](https://youtu.be/34tPgoDW-wY)
     </tr>
   </tbody>
 </table>
+
+<div style="page-break-after: always;"></div>
+
+### Datos del experimento E-01
+
+Este anexo contiene las 60 ejecuciones de Lighthouse 12 en modo móvil que sustentan el análisis de E-01 (8.4.1). Las ejecuciones se alternaron (A, B, A, B…) en la misma máquina. Los mismos datos están en `assets/chapter-8/e-01/lighthouse-runs.csv`, junto con el script de medición (`run-lighthouse.sh`), el de análisis (`analyze.py`) y los informes completos de Lighthouse de la ejecución mediana de cada versión.
+
+**Ronda 1: versión B al iniciar TB2.**
+
+| Ejecución | LCP A (s) | LCP B (s) | FCP A (s) | FCP B (s) | TBT A (ms) | TBT B (ms) | CLS A | CLS B | Puntaje A | Puntaje B |
+| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| 1 | 4.66 | 4.06 | 4.06 | 1.73 | 14 | 0 | 0.000 | 0.039 | 73 | 86 |
+| 2 | 4.18 | 3.94 | 3.73 | 1.62 | 18 | 0 | 0.000 | 0.039 | 78 | 87 |
+| 3 | 4.53 | 3.92 | 4.08 | 1.66 | 20 | 0 | 0.000 | 0.039 | 74 | 87 |
+| 4 | 4.51 | 3.86 | 3.89 | 1.62 | 30 | 0 | 0.000 | 0.039 | 75 | 88 |
+| 5 | 4.37 | 3.94 | 4.07 | 1.68 | 25 | 0 | 0.000 | 0.000 | 75 | 87 |
+| 6 | 4.24 | 3.98 | 3.76 | 1.68 | 28 | 0 | 0.000 | 0.039 | 77 | 87 |
+| 7 | 4.37 | 3.86 | 4.03 | 1.63 | 22 | 0 | 0.000 | 0.039 | 75 | 88 |
+| 8 | 4.48 | 3.85 | 4.17 | 1.67 | 12 | 0 | 0.000 | 0.039 | 74 | 88 |
+| 9 | 4.45 | 3.93 | 4.14 | 1.67 | 20 | 0 | 0.000 | 0.039 | 74 | 87 |
+| 10 | 4.29 | 3.94 | 3.83 | 1.65 | 18 | 0 | 0.000 | 0.039 | 76 | 87 |
+| 11 | 4.42 | 3.86 | 4.11 | 1.66 | 16 | 0 | 0.000 | 0.039 | 75 | 88 |
+| 12 | 4.55 | 3.94 | 3.92 | 1.63 | 20 | 0 | 0.000 | 0.039 | 75 | 87 |
+| 13 | 4.46 | 3.94 | 3.84 | 1.64 | 48 | 0 | 0.000 | 0.039 | 75 | 87 |
+| 14 | 4.49 | 3.95 | 4.04 | 1.68 | 41 | 0 | 0.000 | 0.000 | 74 | 87 |
+| 15 | 4.39 | 3.89 | 3.77 | 1.63 | 50 | 0 | 0.000 | 0.039 | 76 | 87 |
+| **Media** | **4.43** | **3.92** | **3.96** | **1.66** | **25.5** | **0.0** | **0.000** | **0.034** | **75.1** | **87.2** |
+
+**Diagnóstico de la ronda 1.** La revisión «LCP request discovery» de Lighthouse sobre la versión B identificó como elemento LCP la sección del hero (`section#top.hero-bg`), cuya foto de fondo se cargaba por CSS. Señaló que la imagen no se descubría en el HTML inicial y que no tenía `fetchpriority=high`.
+
+![Ronda 1: la imagen LCP no se descubre en el HTML inicial](../assets/chapter-8/e-01/lcp-discovery-round-1-B.png)
+
+**Ronda 2: versión B después de optimizar el hero y las fuentes.**
+
+| Ejecución | LCP A (s) | LCP B (s) | FCP A (s) | FCP B (s) | TBT A (ms) | TBT B (ms) | CLS A | CLS B | Puntaje A | Puntaje B |
+| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| 1 | 4.52 | 2.27 | 4.21 | 1.27 | 28 | 0 | 0.070 | 0.018 | 73 | 98 |
+| 2 | 4.79 | 2.41 | 4.05 | 1.21 | 80 | 0 | 0.000 | 0.000 | 67 | 98 |
+| 3 | 4.95 | 2.26 | 4.40 | 1.21 | 74 | 0 | 0.000 | 0.000 | 65 | 98 |
+| 4 | 5.34 | 2.26 | 4.96 | 1.21 | 0 | 0 | 0.000 | 0.018 | 62 | 98 |
+| 5 | 4.29 | 2.25 | 3.84 | 1.20 | 20 | 0 | 0.000 | 0.018 | 73 | 98 |
+| 6 | 4.82 | 2.40 | 3.96 | 1.21 | 52 | 0 | 0.070 | 0.000 | 69 | 98 |
+| 7 | 4.73 | 2.25 | 3.83 | 1.26 | 96 | 0 | 0.000 | 0.018 | 70 | 98 |
+| 8 | 4.93 | 2.40 | 4.27 | 1.21 | 82 | 0 | 0.000 | 0.000 | 69 | 98 |
+| 9 | 4.80 | 2.26 | 4.45 | 1.26 | 24 | 0 | 0.000 | 0.018 | 68 | 98 |
+| 10 | 4.83 | 2.40 | 3.89 | 1.21 | 76 | 0 | 0.000 | 0.000 | 68 | 98 |
+| 11 | 4.94 | 2.26 | 4.34 | 1.26 | 40 | 0 | 0.000 | 0.000 | 68 | 98 |
+| 12 | 4.85 | 2.40 | 4.24 | 1.20 | 33 | 0 | 0.001 | 0.000 | 70 | 98 |
+| 13 | 4.76 | 2.40 | 3.86 | 1.21 | 47 | 0 | 0.000 | 0.000 | 71 | 98 |
+| 14 | 4.62 | 2.41 | 3.85 | 1.21 | 50 | 0 | 0.000 | 0.000 | 69 | 98 |
+| 15 | 4.91 | 2.25 | 4.03 | 1.20 | 67 | 0 | 0.000 | 0.000 | 71 | 98 |
+| **Media** | **4.80** | **2.33** | **4.15** | **1.22** | **51.2** | **0.0** | **0.009** | **0.006** | **68.9** | **98.0** |
+
+**Verificación de la ronda 2.** El elemento LCP pasa a ser el `<img>` del hero, servido por la propia landing, y las tres comprobaciones se cumplen.
+
+![Ronda 2: la imagen LCP se descubre en el HTML y tiene fetchpriority=high](../assets/chapter-8/e-01/lcp-discovery-round-2-B.png)
