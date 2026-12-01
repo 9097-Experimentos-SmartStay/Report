@@ -1,11 +1,11 @@
 // Q-04: sends demo requests through landing B's real form (UI) and prints what the page shows. Usage: node send-demo-requests.mjs <first> <last>
-import { chromium } from '/home/siobhan/dev/upc/landing-page/node_modules/playwright/index.mjs';
+import { chromium } from 'playwright'; // npm i -D playwright && npx playwright install chromium
 const WORDS = ['Uno','Dos','Tres','Cuatro','Cinco','Seis','Siete','Ocho','Nueve','Diez'];
 const first = Number(process.argv[2]), last = Number(process.argv[3]);
-const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome-stable' });
+const b = await chromium.launch();
 for (let i = first; i <= last; i++) {
   const p = await b.newPage({ locale: 'es-PE' });
-  await p.goto('http://localhost:5174/#demo', { waitUntil: 'networkidle' });
+  await p.goto(`${process.env.LANDING_URL ?? 'http://localhost:5174'}/#demo`, { waitUntil: 'networkidle' });
   await p.fill('#demo-form [name=firstName]', `Prueba ${WORDS[i - 1]}`);
   await p.fill('#demo-form [name=lastName]', 'Experimento');
   await p.fill('#demo-form [name=hotelName]', `Hotel de prueba ${i}`);
