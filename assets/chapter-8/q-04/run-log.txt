@@ -1,0 +1,17 @@
+Q-04 · 01/12/2026 · local test stack: MySQL 8 + API (Development, demo data, no e-mail provider,
+so e-mails are only written to the API log by LoggingEmailTransport). Landing B built from main,
+served on localhost:5174. Public form limit kept (5 per 5 minutes per IP): 1-5, 5-minute wait, 6-10.
+
+request 1: HTTP 201 · success panel shown
+request 2: HTTP 201 · success panel shown
+request 3: HTTP 201 · success panel shown
+request 4: HTTP 201 · success panel shown
+request 5: HTTP 201 · success panel shown
+request 6: HTTP 201 · success panel shown
+request 7: HTTP 201 · success panel shown
+request 8: HTTP 201 · success panel shown
+request 9: HTTP 201 · success panel shown
+request 10: HTTP 201 · success panel shown
+
+demo_requests rows: 10 (10 distinct e-mails), received 21:02:06 to 21:07:41 UTC
+M-10 (B) = 10 / 10 = 100 %
