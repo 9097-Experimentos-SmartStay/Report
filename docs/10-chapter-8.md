@@ -620,7 +620,7 @@ Las sesiones no se han realizado. Se completa una fila por persona; los tiempos 
 - Prueba frente a la meta, H1': μ<sub>B</sub> < 0.7 μ<sub>A</sub>: p ≈ 1. No se alcanza.
 - **Decisión: mejora parcial.** B carga más rápido que A, pero la reducción de 11.4 % no cumple la meta de 30 %.
 
-**Diagnóstico.** El informe de Lighthouse de B señaló como elemento LCP la foto de fondo del hero. Se descargaba desde Unsplash por CSS, en 1600 px y para todas las pantallas, por lo que el navegador la descubría tarde y tardaba unos 2.1 s en cargarla. Además, la hoja de estilos de Google Fonts bloqueaba el primer renderizado. La migración a Vite había reducido el peso de la página de 3.7 MB a 0.5 MB, pero no había tocado el elemento que define el LCP.
+**Diagnóstico.** El informe de Lighthouse de B señaló como elemento LCP la foto de fondo del hero. Se descargaba desde Unsplash por CSS, en 1600 px y para todas las pantallas, por lo que el navegador la descubría tarde y tardaba unos 2.1 s en cargarla. Además, la hoja de estilos de Google Fonts bloqueaba el primer renderizado. La evidencia de Lighthouse y las 60 ejecuciones están en el anexo «Datos del experimento E-01». La migración a Vite había reducido el peso de la página de 3.7 MB a 0.5 MB, pero no había tocado el elemento que define el LCP.
 
 **Iteración sobre B (US-60).** La foto del hero se sirve desde la propia landing como `<img>` en WebP, en cuatro tamaños (640 a 1600 px) con `srcset` y `fetchpriority="high"`, y las fuentes se alojan en la landing con `preload`. El contenido y el diseño de la página no cambiaron.
 
