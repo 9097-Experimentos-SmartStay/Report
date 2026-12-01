@@ -444,7 +444,7 @@ La landing page aloja E-01 (US-60) y la verificación de Q-04 (US-63).
 
 | Repository | Branch | Commit Id | Commit Message | Committed on |
 | :--- | :--- | :-: | :--- | :-: |
-| `landing-page` | `perf/landing-lcp` | `Por completar` | perf: serve the hero image and fonts from the landing to cut mobile LCP | `Por completar` |
+| `landing-page` | `perf/landing-lcp`, `develop`, `main` | `2a45973` | perf: serve the hero image and fonts from the landing to cut mobile LCP | 01/12/2026 |
 | `landing-page` | `main` | `a0df51b` | build: migrate the landing to Vite and a compiled Tailwind CSS build | 18/09/2026 |
 | `landing-page` | `main` | `f2a1657` | feat(us-27): add demo request form with validation, api submit and cal.com scheduling | 18/09/2026 |
 
@@ -456,7 +456,7 @@ La aplicación web aloja E-02 (US-61) y E-03 (US-62).
 
 | Repository | Branch | Commit Id | Commit Message | Committed on |
 | :--- | :--- | :-: | :--- | :-: |
-| `frontend` | `develop` | `Por completar` | feat(accommodations): filter the room map by status | `Por completar` |
+| `frontend` | `feature/room-map-status-filter` | `141b370` | feat(accommodations): filter the room map by status | 01/12/2026 |
 | `frontend` | `develop` | `dab92d7` | feat(accommodations): room map with status colors, quick status changes and history | 18/09/2026 |
 | `frontend` | `develop` | `f6af423` | feat(bookings): let guests search free rooms, book them and follow payment and cancellation | 18/09/2026 |
 
@@ -469,6 +469,8 @@ Los experimentos de TB2 se ejecutan en la landing page y en la aplicación web. 
 | Repository | Branch | Commit Id | Commit Message | Committed on |
 | :--- | :--- | :-: | :--- | :-: |
 | `mobile` | `main` | `cda9496` | feat: add MFA sign-in, staff reception app and fix guest booking flow | 06/10/2026 |
+
+El APK de esta versión se publicó como *release* `v1.0.0` del repositorio `mobile` (compilado desde `ff6ab68`), y el botón «Descargar la app» de la landing page lo descarga: https://github.com/9097-Experimentos-SmartStay/mobile/releases/tag/v1.0.0
 
 #### 8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence
 
