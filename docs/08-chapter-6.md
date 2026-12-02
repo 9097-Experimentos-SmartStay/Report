@@ -641,7 +641,7 @@ Como todavía no hay sesiones con usuarios (6.3.2), el equipo realizó una **ins
 | Mis reservas | 98 → 98 | 93 → **100** | 96 → **100** | 66 → **100** |
 | Clima de mi habitación | 99 → 99 | 95 → **100** | 96 → **100** | 66 → **100** |
 
-El detalle de habitación no tiene valor previo porque la primera medición usó un identificador inexistente. El 100 en buenas prácticas en producción depende de que la API responda 204 cuando el usuario no tiene foto de perfil (*pull request* #16 del repositorio `backend`, pendiente de aprobación).
+El detalle de habitación no tiene valor previo porque la primera medición usó un identificador inexistente. El 100 en buenas prácticas en producción depende de que la API responda 204 cuando el usuario no tiene foto de perfil (*pull requests* #16 y #17 del repositorio `backend`, integrados el 01/12/2026).
 
 --- | :--- |
 | Encabezado | Carrera, curso, NRC, profesores, auditor (SmartStay Team) y clientes que participan en la sesión |
