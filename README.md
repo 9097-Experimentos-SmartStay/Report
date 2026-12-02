@@ -7084,7 +7084,7 @@ El backlog To-Be ordena las historias según la prioridad de su pregunta en 8.1.
 | 1 | US-62 | Room map with status filter and quick change | Mapa con filtro por estado y cambio rápido; evaluado por E-03 (Q-03, prioridad 19) | 5 | Implementada; sesiones de E-03 pendientes |
 | 2 | US-61 | Booking by dates with total summary | Búsqueda por fechas con total y resumen; evaluada por E-02 (Q-02, prioridad 18) | 5 | Implementada; sesiones de E-02 pendientes |
 | 3 | US-60 | Fast mobile landing page | Imagen del hero optimizada y fuentes propias; evaluada por E-01 (Q-01, prioridad 16) | 3 | Implementada y medida (8.4.1) |
-| 4 | US-63 | Demo requests stored by the backend | Formulario de demostración conectado a la API; verificado con M-10 (Q-04, prioridad 16) | 2 | Implementada; verificación de M-10 pendiente |
+| 4 | US-63 | Demo requests stored by the backend | Formulario de demostración conectado a la API; verificado con M-10 (Q-04, prioridad 16) | 2 | Implementada y verificada: M-10 = 100 % (8.4.1) |
 
 ### 8.3.3. Pipeline-supported, Experiment-Driven To-Be Software Platform Lifecycle
 
@@ -7114,7 +7114,7 @@ Cada mejora de la versión B es un incremento de software y recorre el mismo pip
 | 4 | US-62 | Room map with status filter and quick change | T-62.2 | Probar el filtro | Pruebas unitarias de `RoomMap.roomsWithStatus` | 1 | Sulca Sanchez, Piero Angel | Done |
 | 4 | US-62 | Room map with status filter and quick change | T-62.3 | Sesiones de E-03 | Diez sesiones cruzadas con cuatro tareas por versión | 10 | `Por completar` | To-do |
 | 4 | US-61 | Booking by dates with total summary | T-61.1 | Sesiones de E-02 | Diez sesiones cruzadas con una reserva por versión | 10 | `Por completar` | To-do |
-| 4 | US-63 | Demo requests stored by the backend | T-63.1 | Verificar M-10 | Enviar diez solicitudes de prueba en cada versión y revisar el registro | 1 | `Por completar` | To-do |
+| 4 | US-63 | Demo requests stored by the backend | T-63.1 | Verificar M-10 | Enviar diez solicitudes de prueba en cada versión y revisar el registro | 1 | Sulca Sanchez, Piero Angel | Done |
 
 #### 8.3.3.2. Implemented To-Be Landing Page Evidence
 
@@ -7360,7 +7360,17 @@ Pendiente de las 10 sesiones cruzadas de 8.3.4. Se promedian las cuatro tareas d
 
 #### Q-04: solicitudes de contacto registradas
 
-Verificación funcional, sin prueba estadística. En el código de la landing original (A), el formulario de contacto no envía los datos a ningún servicio, por lo que M-10 de A es 0 %. En B se envían diez solicitudes de prueba y se cuentan las que quedan registradas: `Por completar`.
+Verificación funcional, sin prueba estadística: M-10 = solicitudes guardadas ÷ formularios enviados.
+
+- **Versión A (0 %).** El formulario de la landing original llama a `handleNeedHelpSubmit`, una función que no está definida en el código, y su botón redirige a la página de registro de la aplicación. Los datos que escribe el visitante no se envían a ningún servicio.
+- **Versión B (100 %).** El 01/12/2026 se enviaron 10 solicitudes de prueba, con datos ficticios, a través del formulario de la landing B, en un entorno de prueba local (API y MySQL locales, sin proveedor de correo: los correos solo quedan en el registro de la API). Se respetó el límite del formulario público (5 envíos cada 5 minutos): se enviaron 5, se esperó 5 minutos y se enviaron otras 5. Las 10 recibieron HTTP 201, la página mostró la confirmación y la tabla `demo_requests` quedó con 10 filas.
+
+| Versión | Formularios enviados | Solicitudes guardadas | M-10 | Meta |
+| :-: | :-: | :-: | :-: | :-: |
+| A | 10 | 0 | 0 % | — |
+| B | 10 | 10 | **100 %** | B = 100 % ✅ |
+
+El script de envío, el registro de la ejecución y las 10 filas guardadas están en `assets/chapter-8/q-04/`.
 
 **Resumen.**
 
@@ -7369,7 +7379,7 @@ Verificación funcional, sin prueba estadística. En el código de la landing or
 | E-01 | LCP móvil de B al menos 30 % menor que el de A | Ronda 1: −11.4 %. Ronda 2: **−51.6 %** (p < 0.001) | Hipótesis confirmada; se adopta B |
 | E-02 | Tiempo de reserva de B al menos 30 % menor que el de A | `Por completar` | `Por completar` |
 | E-03 | Tiempo de cambio de estado de B al menos 40 % menor que el de A | `Por completar` | `Por completar` |
-| Q-04 | M-10 de B = 100 % | A: 0 %. B: `Por completar` | `Por completar` |
+| Q-04 | M-10 de B = 100 % | A: 0 %. B: **100 %** (10 de 10) | Cumplida; se mantiene el formulario conectado a la API |
 
 ***Threats to validity* (amenazas a la validez).**
 
